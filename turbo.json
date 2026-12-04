@@ -13,6 +13,11 @@
       "outputs": ["dist/**", ".next/**", "!.next/cache/**", "!.next/dev/**"],
       "cache": false
     },
+    "ui-playground#build": {
+      "dependsOn": ["^build"],
+      "inputs": ["$TURBO_DEFAULT$", ".env*"],
+      "outputs": [".output/**"]
+    },
     "lint": {
       "dependsOn": ["^lint"]
     },

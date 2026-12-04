@@ -1,20 +1,15 @@
-//  @ts-check
-
-import { tanstackConfig } from '@tanstack/eslint-config'
+import { config as reactConfig } from "@repo/eslint-config/react-internal";
 
 export default [
-  ...tanstackConfig,
+  ...reactConfig,
   {
-    rules: {
-      'import/no-cycle': 'off',
-      'import/order': 'off',
-      'sort-imports': 'off',
-      '@typescript-eslint/array-type': 'off',
-      '@typescript-eslint/require-await': 'off',
-      'pnpm/json-enforce-catalog': 'off',
-    },
+    ignores: [
+      "src/routeTree.gen.ts",
+      ".output/**",
+      ".nitro/**",
+      ".tanstack/**",
+      "dist/**",
+      "node_modules/**",
+    ],
   },
-  {
-    ignores: ['eslint.config.js', 'prettier.config.js'],
-  },
-]
+];
