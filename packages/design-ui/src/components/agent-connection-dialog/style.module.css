@@ -3,6 +3,10 @@
   gap: 1.25rem;
 }
 
+.disconnect {
+  justify-self: start;
+}
+
 .title {
   display: flex;
   align-items: baseline;

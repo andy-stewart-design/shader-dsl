@@ -120,9 +120,9 @@ export default function AgentConnectionDialog({
             {isDialogOpen && (
               <ConnectionDetails key={state.sessionId} state={state} />
             )}
-            <button className={s.action} type="button" onClick={disconnect}>
+            <Button className={s.disconnect} type="button" onClick={disconnect}>
               Disconnect
-            </button>
+            </Button>
           </>
         )}
         {message && (

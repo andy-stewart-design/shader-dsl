@@ -11,6 +11,12 @@ pnpm --filter ui-playground dev
 
 Open <http://localhost:3001>. The REPL uses port 3000.
 
+The home page demos the agent connection dialog. Pick a starting state and mock
+pairing outcome before opening it. Use any non-empty pairing URL to try the
+1.5-second connecting state, success, or failure. Disconnect inside the dialog
+and enter the URL again to reconnect. Close the dialog to change or reset the
+starting state. The demo does not connect to an agent or save anything.
+
 ```sh
 pnpm --filter ui-playground generate-routes
 pnpm --filter ui-playground check

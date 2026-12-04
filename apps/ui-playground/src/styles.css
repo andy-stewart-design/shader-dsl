@@ -1,8 +1,79 @@
-body {
-  margin: 0;
-  font-family: system-ui, sans-serif;
+:root {
+  --color-surface-background-primary: #000;
+  --color-surface-background-secondary: #0c0c0c;
+  --color-surface-background-tertiary: #131313;
+  --color-surface-background-inverse-primary: #ededed;
+  --color-surface-background-inverse-secondary: #cdcdcd;
+  --color-surface-foreground-primary: #ededed;
+  --color-surface-foreground-secondary: #a1a1a1;
+  --color-surface-foreground-inverse: var(--color-surface-background-primary);
+  --color-surface-border-subtle: #252525;
+  --color-surface-border-strong: var(--color-surface-foreground-primary);
+  --color-syntax-green: #baefb0;
+  --color-syntax-orange: #ffd5c4;
+  --editor-border: var(--color-surface-border-subtle);
+  --editor-focus: var(--color-surface-foreground-primary);
+  --editor-comment: #454545;
+
+  color-scheme: dark;
+  background: var(--color-surface-background-primary);
+  color: var(--color-surface-foreground-primary);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  line-height: 1.5;
 }
 
-main {
-  padding: 2rem;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+*:not(dialog) {
+  margin: 0;
+}
+
+:where(input, button, textarea, select) {
+  font: inherit;
+}
+
+:where(svg) {
+  display: block;
+}
+
+.playground {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 44rem;
+  margin-inline: auto;
+  padding: 2rem 1rem;
+}
+
+.playground section {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+  background: var(--color-surface-background-tertiary);
+  border: 1px solid var(--color-surface-border-subtle);
+  border-radius: 0.375rem;
+}
+
+.playground section p {
+  color: var(--color-surface-foreground-secondary);
+}
+
+.playground label {
+  display: grid;
+  justify-items: start;
+  gap: 0.25rem;
+}
+
+.playground section :is(select, button) {
+  max-width: 100%;
+  padding: 0.375rem 0.625rem;
+}
+
+.playground-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
