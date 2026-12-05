@@ -1,26 +1,21 @@
+/*
+ * PRIMITIVE MODE TOKENS
+ * Modes map whichever palette they inherit onto the public semantic tokens.
+ * A theme element without an explicit scope acts as a primary surface.
+ */
 :root {
-  --color-surface-background-primary: #000;
-  --color-surface-background-secondary: #0c0c0c;
-  --color-surface-background-tertiary: #131313;
-  --color-surface-background-inverse-primary: #ededed;
-  --color-surface-background-inverse-secondary: #cdcdcd;
-  --color-surface-foreground-primary: #ededed;
-  --color-surface-foreground-secondary: #a1a1a1;
-  --color-surface-foreground-inverse: var(--color-surface-background-primary);
-  --color-surface-border-subtle: #252525;
-  --color-surface-border-strong: var(--color-surface-foreground-primary);
-  --color-syntax-green: #baefb0;
-  --color-syntax-orange: #ffd5c4;
-  --editor-border: var(--color-surface-border-subtle);
-  --editor-focus: var(--color-surface-foreground-primary);
-  --editor-comment: #454545;
+  --ui-color-default-background-primary: light-dark(#fff, #000);
+  --ui-color-default-background-secondary: light-dark(#f7f7f7, #0e0e0e);
+  --ui-color-default-background-tertiary: light-dark(#e9e9e9, #161616);
+  --ui-color-default-foreground-primary: light-dark(#000, #ededed);
+  --ui-color-default-foreground-secondary: light-dark(#666, #8b8b8b);
+  --ui-color-default-border-subtle: light-dark(#dbdbdb, #252525);
+  --ui-color-default-border-medium: light-dark(#ccc, #363636);
+  --ui-color-default-border-strong: light-dark(#000, #ededed);
 }
 
-/* ———————————————————————————————————————————————————————————————————————
- * NEW TOKENS ————————————————————————————————————————————————————————————
- —————————————————————————————————————————————————————————————————————— */
-
 /*
+ * COLOR SCHEME MAPPING
  * Schemes determine which value light-dark() selects. Without an explicit
  * scheme, the root follows the user's system preference.
  */
@@ -61,22 +56,7 @@
 }
 
 /*
- * Modes map whichever palette they inherit onto the public semantic tokens.
- * A theme element without an explicit scope acts as a primary surface.
- */
-:root {
-  --ui-color-default-background-primary: light-dark(#fff, #000);
-  --ui-color-default-background-secondary: light-dark(#f7f7f7, #0e0e0e);
-  --ui-color-default-background-tertiary: light-dark(#e9e9e9, #161616);
-  --ui-color-default-foreground-primary: light-dark(#000, #ededed);
-  --ui-color-default-foreground-secondary: light-dark(#666, #8b8b8b);
-  --ui-color-default-border-subtle: light-dark(#dadada, #252525);
-  --ui-color-default-border-medium: light-dark(#ccc, #363636);
-  --ui-color-default-border-strong: light-dark(#000, #ededed);
-}
-
-/*
- * Token mapping
+ * SEMANTIC TOKEN MAPPING
  */
 :where(html) {
   background: var(--ui-color-background-primary);
