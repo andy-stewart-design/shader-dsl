@@ -104,7 +104,7 @@
 }
 
 :where(.content) {
-  padding: 1.5rem 1rem 1.75rem;
+  padding: 1.5rem 1rem;
 }
 
 :where(.footer) {

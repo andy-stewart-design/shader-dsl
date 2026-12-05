@@ -115,15 +115,8 @@ export default function AgentConnectionDialog({
             </div>
           </form>
         )}
-        {isConnected && (
-          <>
-            {isDialogOpen && (
-              <ConnectionDetails key={state.sessionId} state={state} />
-            )}
-            <Button className={s.disconnect} type="button" onClick={disconnect}>
-              Disconnect
-            </Button>
-          </>
+        {isConnected && isDialogOpen && (
+          <ConnectionDetails key={state.sessionId} state={state} />
         )}
         {message && (
           <p className={s.message} role="status">
@@ -141,6 +134,13 @@ export default function AgentConnectionDialog({
           </p>
         )}
       </Dialog.Content>
+      {isConnected && (
+        <Dialog.Footer>
+          <Button className={s.disconnect} type="button" onClick={disconnect}>
+            Disconnect
+          </Button>
+        </Dialog.Footer>
+      )}
     </Dialog.Root>
   );
 }

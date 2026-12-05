@@ -1,10 +1,11 @@
+import { useEffect, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import {
   AgentConnectionDialog,
   type AgentConnectionHandle,
   type AgentConnectionState,
 } from "design-ui";
-import { useEffect, useRef, useState } from "react";
+import { Button } from "design-ui";
 
 export const Route = createFileRoute("/")({ component: Home });
 
@@ -16,7 +17,11 @@ const snapshots: {
   enabled: boolean;
 }[] = [
   { label: "Not connected (ready)", state: disconnected, enabled: true },
-  { label: "Not connected (preparing)", state: disconnected, enabled: false },
+  {
+    label: "Not connected (pairing disabled)",
+    state: disconnected,
+    enabled: false,
+  },
   {
     label: "Connecting (stays here)",
     state: { status: "connecting" },
@@ -128,12 +133,12 @@ function Home() {
           server. To reconnect after disconnecting, submit the link again.
         </p>
         <div className="playground-actions">
-          <button type="button" onClick={() => dialog.current?.showModal()}>
+          <Button variant="primary" onClick={() => dialog.current?.showModal()}>
             Open agent dialog
-          </button>
-          <button type="button" onClick={() => applySnapshot(snapshot)}>
+          </Button>
+          <Button onClick={() => applySnapshot(snapshot)}>
             Reset to starting state
-          </button>
+          </Button>
         </div>
       </section>
       <AgentConnectionDialog
