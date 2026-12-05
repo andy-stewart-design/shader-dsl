@@ -9,9 +9,18 @@
   --ui-color-default-background-tertiary: light-dark(#e9e9e9, #161616);
   --ui-color-default-foreground-primary: light-dark(#000, #ededed);
   --ui-color-default-foreground-secondary: light-dark(#666, #8b8b8b);
-  --ui-color-default-border-subtle: light-dark(#dbdbdb, #252525);
-  --ui-color-default-border-medium: light-dark(#ccc, #363636);
-  --ui-color-default-border-strong: light-dark(#000, #ededed);
+  --ui-color-default-foreground-tertiary: light-dark(#666, #666);
+  --ui-color-default-border-subtle: color-mix(
+    in srgb,
+    var(--ui-color-default-foreground-primary) 10%,
+    transparent 90%
+  );
+  --ui-color-default-border-medium: color-mix(
+    in srgb,
+    var(--ui-color-default-foreground-primary) 25%,
+    transparent 75%
+  );
+  --ui-color-default-border-strong: var(--ui-color-default-foreground-primary);
 }
 
 /*
@@ -61,6 +70,11 @@
 :where(html) {
   background: var(--ui-color-background-primary);
   color: var(--ui-color-foreground-primary);
+
+  &::selection {
+    background: var(--ui-color-foreground-primary);
+    color: var(--ui-color-background-primary);
+  }
 }
 
 :where(html, [data-mode="default"]) {
@@ -69,6 +83,7 @@
   --ui-color-background-tertiary: var(--ui-color-default-background-tertiary);
   --ui-color-foreground-primary: var(--ui-color-default-foreground-primary);
   --ui-color-foreground-secondary: var(--ui-color-default-foreground-secondary);
+  --ui-color-foreground-tertiary: var(--ui-color-default-foreground-tertiary);
   --ui-color-border-subtle: var(--ui-color-default-border-subtle);
   --ui-color-border-medium: var(--ui-color-default-border-medium);
   --ui-color-border-strong: var(--ui-color-default-border-strong);

@@ -42,6 +42,9 @@
 :where(input, button, textarea, select) {
   font: inherit;
 }
+:where(button, label) {
+  user-select: none;
+}
 
 /* 8. Avoid text overflows */
 :where(p, h1, h2, h3, h4, h5, h6) {

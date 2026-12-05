@@ -109,7 +109,10 @@ export default function AgentConnectionDialog({
                 spellCheck={false}
                 disabled={!enabled || isConnecting}
               />
-              <Button type="submit" disabled={!enabled || isConnecting}>
+              <Button
+                type="submit"
+                disabled={!enabled || isConnecting || pairingLink === ""}
+              >
                 Connect
               </Button>
             </div>

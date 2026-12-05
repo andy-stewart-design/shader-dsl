@@ -14,7 +14,7 @@
   padding: 1rem;
   background: var(--ui-color-background-secondary);
   border: 1px solid var(--ui-color-border-subtle);
-  border-radius: 0.375rem;
+  border-radius: 1rem;
 }
 
 .playground section p {
