@@ -11,8 +11,14 @@ pnpm --filter ui-playground dev
 
 Open <http://localhost:3001>. The REPL uses port 3000.
 
-The home page demos the agent connection dialog. Pick a starting state and mock
-pairing outcome before opening it. Use any non-empty pairing URL to try the
+The sidebar links to two demos:
+
+- `/agent-connection-dialog`: the agent connection dialog. `/` redirects here.
+- `/buttons`: enabled and disabled button variants, plus icon-only and shortcut
+  hint examples. The hint does not bind a shortcut.
+
+In the dialog demo, pick a starting state and mock pairing outcome before
+opening it. Use any non-empty pairing URL to try the
 1.5-second connecting state, success, or failure. Disconnect inside the dialog
 and enter the URL again to reconnect. Close the dialog to change or reset the
 starting state. The demo does not connect to an agent or save anything.
@@ -24,6 +30,7 @@ pnpm --filter ui-playground lint
 pnpm --filter ui-playground build
 ```
 
-Run route generation after adding or removing files in `src/routes` and commit
-`src/routeTree.gen.ts` with those changes. Formatting uses the root `pnpm format`
+To add a demo, create a file in `src/routes`, run route generation, then add the
+route to the `demos` list in `src/routes/__root.tsx`. Commit
+`src/routeTree.gen.ts` with route additions and removals. Formatting uses the root `pnpm format`
 command. Nitro writes the production build to `apps/ui-playground/.output`.

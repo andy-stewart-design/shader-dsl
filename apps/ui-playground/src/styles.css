@@ -1,9 +1,71 @@
 @import "design-ui/main.css";
 
+.playground-layout {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr);
+  min-block-size: 100dvh;
+}
+
+.playground-sidebar {
+  background: var(--ui-color-background-secondary);
+  border-inline-end: 1px solid var(--ui-color-border-subtle);
+
+  header {
+    padding: 1rem 1rem 0.75rem;
+  }
+
+  p {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--ui-color-foreground-secondary);
+  }
+
+  ul {
+    display: grid;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: block;
+    padding: 0.75rem 1rem;
+    border-block: 1px solid transparent;
+    border-inline-end: 3px solid transparent;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--ui-color-foreground-primary);
+
+    &[aria-current="page"] {
+      background: var(--ui-color-background-tertiary);
+      border-block: 1px solid var(--ui-color-border-subtle);
+      border-inline-end: 3px solid var(--ui-color-border-strong);
+    }
+  }
+}
+
+@media (max-width: 42rem) {
+  .playground-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .playground-sidebar {
+    border-inline-end: 0;
+    border-block-end: 1px solid var(--ui-color-border-subtle);
+  }
+}
+
 .playground {
   display: grid;
+  align-content: start;
   gap: 1.5rem;
+  box-sizing: border-box;
+  width: 100%;
   max-width: 44rem;
+  overflow-wrap: anywhere;
   margin-inline: auto;
   padding: 2rem 1rem;
 }

@@ -10,33 +10,53 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AgentConnectionDialogRouteImport } from './routes/agent-connection-dialog'
+import { Route as ButtonsRouteImport } from './routes/buttons'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AgentConnectionDialogRoute = AgentConnectionDialogRouteImport.update({
+  id: '/agent-connection-dialog',
+  path: '/agent-connection-dialog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ButtonsRoute = ButtonsRouteImport.update({
+  id: '/buttons',
+  path: '/buttons',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/agent-connection-dialog': typeof AgentConnectionDialogRoute
+  '/buttons': typeof ButtonsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/agent-connection-dialog': typeof AgentConnectionDialogRoute
+  '/buttons': typeof ButtonsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/agent-connection-dialog': typeof AgentConnectionDialogRoute
+  '/buttons': typeof ButtonsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/agent-connection-dialog' | '/buttons'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/agent-connection-dialog' | '/buttons'
+  id: '__root__' | '/' | '/agent-connection-dialog' | '/buttons'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AgentConnectionDialogRoute: typeof AgentConnectionDialogRoute
+  ButtonsRoute: typeof ButtonsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +68,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/agent-connection-dialog': {
+      id: '/agent-connection-dialog'
+      path: '/agent-connection-dialog'
+      fullPath: '/agent-connection-dialog'
+      preLoaderRoute: typeof AgentConnectionDialogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/buttons': {
+      id: '/buttons'
+      path: '/buttons'
+      fullPath: '/buttons'
+      preLoaderRoute: typeof ButtonsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AgentConnectionDialogRoute: AgentConnectionDialogRoute,
+  ButtonsRoute: ButtonsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
