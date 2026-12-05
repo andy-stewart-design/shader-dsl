@@ -1,0 +1,95 @@
+:root {
+  --color-surface-background-primary: #000;
+  --color-surface-background-secondary: #0c0c0c;
+  --color-surface-background-tertiary: #131313;
+  --color-surface-background-inverse-primary: #ededed;
+  --color-surface-background-inverse-secondary: #cdcdcd;
+  --color-surface-foreground-primary: #ededed;
+  --color-surface-foreground-secondary: #a1a1a1;
+  --color-surface-foreground-inverse: var(--color-surface-background-primary);
+  --color-surface-border-subtle: #252525;
+  --color-surface-border-strong: var(--color-surface-foreground-primary);
+  --color-syntax-green: #baefb0;
+  --color-syntax-orange: #ffd5c4;
+  --editor-border: var(--color-surface-border-subtle);
+  --editor-focus: var(--color-surface-foreground-primary);
+  --editor-comment: #454545;
+}
+
+/* ———————————————————————————————————————————————————————————————————————
+ * NEW TOKENS ————————————————————————————————————————————————————————————
+ —————————————————————————————————————————————————————————————————————— */
+
+/*
+ * Schemes determine which value light-dark() selects. Without an explicit
+ * scheme, the root follows the user's system preference.
+ */
+
+:where(html) {
+  --__active-color-scheme: light;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  html {
+    --__active-color-scheme: dark;
+  }
+}
+
+[data-scheme] {
+  color-scheme: var(--__active-color-scheme);
+}
+
+[data-scheme="light"] {
+  --__active-color-scheme: light;
+}
+
+[data-scheme="dark"] {
+  --__active-color-scheme: dark;
+}
+
+@container style(--__active-color-scheme: light) {
+  [data-scheme="inverted"] {
+    --__active-color-scheme: dark;
+  }
+}
+
+@container style(--__active-color-scheme: dark) {
+  [data-scheme="inverted"] {
+    --__active-color-scheme: light;
+  }
+}
+
+/*
+ * Modes map whichever palette they inherit onto the public semantic tokens.
+ * A theme element without an explicit scope acts as a primary surface.
+ */
+:root {
+  --ui-color-default-background-primary: light-dark(#fff, #000);
+  --ui-color-default-background-secondary: light-dark(#f7f7f7, #0e0e0e);
+  --ui-color-default-background-tertiary: light-dark(#e9e9e9, #161616);
+  --ui-color-default-foreground-primary: light-dark(#000, #ededed);
+  --ui-color-default-foreground-secondary: light-dark(#666, #8b8b8b);
+  --ui-color-default-border-subtle: light-dark(#dadada, #252525);
+  --ui-color-default-border-medium: light-dark(#ccc, #363636);
+  --ui-color-default-border-strong: light-dark(#000, #ededed);
+}
+
+/*
+ * Token mapping
+ */
+:where(html) {
+  background: var(--ui-color-background-primary);
+  color: var(--ui-color-foreground-primary);
+}
+
+:where(html, [data-mode="default"]) {
+  --ui-color-background-primary: var(--ui-color-default-background-primary);
+  --ui-color-background-secondary: var(--ui-color-default-background-secondary);
+  --ui-color-background-tertiary: var(--ui-color-default-background-tertiary);
+  --ui-color-foreground-primary: var(--ui-color-default-foreground-primary);
+  --ui-color-foreground-secondary: var(--ui-color-default-foreground-secondary);
+  --ui-color-border-subtle: var(--ui-color-default-border-subtle);
+  --ui-color-border-medium: var(--ui-color-default-border-medium);
+  --ui-color-border-strong: var(--ui-color-default-border-strong);
+}

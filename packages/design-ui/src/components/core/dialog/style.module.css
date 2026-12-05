@@ -1,12 +1,15 @@
 :where(.dialog) {
-  --core-dialog-border: 1px solid var(--color-surface-border-subtle);
+  --core-dialog-border: 1px solid var(--ui-color-border-subtle);
   --transition-duration: 300ms;
 
   inline-size: 100%;
   max-inline-size: 32rem;
   border: var(--core-dialog-border);
   padding: 0;
-  background: var(--color-surface-background-tertiary);
+  background: light-dark(
+    var(--ui-color-background-primary),
+    var(--ui-color-background-tertiary)
+  );
   border-radius: 0.375rem;
   box-shadow: 0.5rem 0.5rem 1rem rgb(0 0 0 / 0.2);
   overflow-y: auto;
@@ -87,7 +90,7 @@
     flex: 1 0 0;
     font-size: 0.8125rem;
     font-weight: 500;
-    color: var(--color-surface-foreground-primary);
+    color: var(--ui-color-foreground-primary);
     user-select: none;
   }
 
@@ -95,10 +98,10 @@
     background: none;
     border: none;
     padding: 0.25rem;
-    color: var(--color-surface-foreground-secondary);
+    color: var(--ui-color-foreground-secondary);
 
     &:hover {
-      color: var(--color-surface-foreground-primary);
+      color: var(--ui-color-foreground-primary);
     }
   }
 }
@@ -112,5 +115,5 @@
   justify-content: flex-end;
   gap: 0.25rem;
   padding: 1rem;
-  border-block-start: 1px solid var(--color-surface-border-subtle);
+  border-block-start: 1px solid var(--ui-color-border-subtle);
 }

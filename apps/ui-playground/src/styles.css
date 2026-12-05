@@ -1,44 +1,4 @@
-:root {
-  --color-surface-background-primary: #000;
-  --color-surface-background-secondary: #0c0c0c;
-  --color-surface-background-tertiary: #131313;
-  --color-surface-background-inverse-primary: #ededed;
-  --color-surface-background-inverse-secondary: #cdcdcd;
-  --color-surface-foreground-primary: #ededed;
-  --color-surface-foreground-secondary: #a1a1a1;
-  --color-surface-foreground-inverse: var(--color-surface-background-primary);
-  --color-surface-border-subtle: #252525;
-  --color-surface-border-strong: var(--color-surface-foreground-primary);
-  --color-syntax-green: #baefb0;
-  --color-syntax-orange: #ffd5c4;
-  --editor-border: var(--color-surface-border-subtle);
-  --editor-focus: var(--color-surface-foreground-primary);
-  --editor-comment: #454545;
-
-  color-scheme: dark;
-  background: var(--color-surface-background-primary);
-  color: var(--color-surface-foreground-primary);
-  font-family: ui-sans-serif, system-ui, sans-serif;
-  line-height: 1.5;
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-*:not(dialog) {
-  margin: 0;
-}
-
-:where(input, button, textarea, select) {
-  font: inherit;
-}
-
-:where(svg) {
-  display: block;
-}
+@import "design-ui/main.css";
 
 .playground {
   display: grid;
@@ -52,13 +12,13 @@
   display: grid;
   gap: 1rem;
   padding: 1rem;
-  background: var(--color-surface-background-tertiary);
-  border: 1px solid var(--color-surface-border-subtle);
+  background: var(--ui-color-background-secondary);
+  border: 1px solid var(--ui-color-border-subtle);
   border-radius: 0.375rem;
 }
 
 .playground section p {
-  color: var(--color-surface-foreground-secondary);
+  color: var(--ui-color-foreground-secondary);
 }
 
 .playground label {

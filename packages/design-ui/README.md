@@ -1,17 +1,31 @@
 # design-ui
 
-`design-ui` ships its TypeScript source. Its root entry point exports
-`AgentConnectionDialog` and its props, handle, and state types. The host supplies
+`design-ui` ships its TypeScript source. Its root entry point exports `Button`,
+`AgentConnectionDialog`, and the dialog's props, handle, and state types. The host supplies
 `state`, `enabled`, `connect`, and `disconnect` and opens the dialog through its
 React 19 ref.
 
 The consuming app's Vite build (or an equivalent bundler) must process the
-package's TS/TSX and CSS Module imports. There is no package build and no
-separate global stylesheet to import. The app supplies React 19.
+package's TS/TSX and CSS Module imports. There is no package build. The app
+supplies React 19.
 
 ## Host styling
 
-Set these custom properties where the dialog can inherit them:
+To opt in to the shared global styles, start your app stylesheet with:
+
+```css
+@import "design-ui/main.css";
+```
+
+Importing components alone does not load these global styles. The stylesheet
+sets a dark color scheme, page background and foreground, system font, and line
+height on `:root`. It sets border-box sizing, removes default margins except on
+native dialogs, makes form controls inherit the font, and renders SVGs as blocks.
+
+Add your own `:root` rules after the import to override the defaults, or set
+custom properties on a host element to theme the components within it. If you
+skip the import, provide your own base styles and set the component tokens where
+the components can inherit them:
 
 - Surfaces: `--color-surface-background-secondary`,
   `--color-surface-background-tertiary`, `--color-surface-background-inverse-primary`,
@@ -21,11 +35,6 @@ Set these custom properties where the dialog can inherit them:
 - Borders: `--color-surface-border-subtle`, `--color-surface-border-strong`
 - Status: `--color-syntax-green`, `--color-syntax-orange`
 - Button: `--editor-border`, `--editor-focus`, `--editor-comment`
-
-For the REPL appearance, supply the same base font, line height, foreground
-color, and dark color scheme. Its reset uses `border-box` sizing, removes default
-margins except on the native dialog, makes form controls inherit the font, and
-renders SVGs as blocks. This package does not apply those resets globally.
 
 Run `pnpm --filter design-ui check` from the workspace root to type-check the
 source. To verify distribution, run `pnpm pack --pack-destination <temp-dir>`

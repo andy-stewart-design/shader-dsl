@@ -30,6 +30,7 @@ export default function Button<T extends ElementType = "button">({
       className={[s.button, className].filter(Boolean).join(" ")}
       data-variant={variant}
       data-icon-only={iconOnly}
+      data-scheme={variant === "primary" ? "inverted" : undefined}
     >
       {children}
       {shorcutKeys && (

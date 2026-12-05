@@ -139,6 +139,9 @@ function Home() {
           <Button onClick={() => applySnapshot(snapshot)}>
             Reset to starting state
           </Button>
+          <Button variant="tertiary" onClick={() => {}}>
+            Fake button
+          </Button>
         </div>
       </section>
       <AgentConnectionDialog
