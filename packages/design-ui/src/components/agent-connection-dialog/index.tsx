@@ -76,13 +76,16 @@ export default function AgentConnectionDialog({
     setMessage(null);
   }
 
-  useImperativeHandle(ref, () => ({ showModal, close }), []);
+  useImperativeHandle(ref, () => ({ showModal, close: handleClose }), []);
 
   return (
     <Dialog.Root
       ref={dialogRef}
       aria-label="Agent connection"
-      onClose={() => setIsDialogOpen(false)}
+      onClose={(event) => {
+        // A queued close event can arrive after the dialog has reopened.
+        if (!event.currentTarget.open) setIsDialogOpen(false);
+      }}
     >
       <Dialog.Header onClose={handleClose}>
         <div className={s.title}>
@@ -118,8 +121,12 @@ export default function AgentConnectionDialog({
             </div>
           </form>
         )}
-        {isConnected && isDialogOpen && (
-          <ConnectionDetails key={state.sessionId} state={state} />
+        {isConnected && (
+          <ConnectionDetails
+            key={state.sessionId}
+            state={state}
+            updateElapsedTime={isDialogOpen}
+          />
         )}
         {message && (
           <p className={s.message} role="status">

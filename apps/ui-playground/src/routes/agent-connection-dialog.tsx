@@ -137,7 +137,7 @@ function AgentConnectionDialogDemo() {
           <Button variant="primary" onClick={() => dialog.current?.showModal()}>
             Open agent dialog
           </Button>
-          <Button onClick={() => applySnapshot(snapshot)}>
+          <Button variant="tertiary" onClick={() => applySnapshot(snapshot)}>
             Reset to starting state
           </Button>
         </div>

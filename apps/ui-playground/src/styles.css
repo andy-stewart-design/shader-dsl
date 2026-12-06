@@ -40,7 +40,6 @@
 
     &[aria-current="page"] {
       background: var(--ui-color-background-tertiary);
-      border-block: 1px solid var(--ui-color-border-subtle);
       border-inline-end: 3px solid var(--ui-color-border-strong);
     }
   }
