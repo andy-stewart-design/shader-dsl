@@ -17,11 +17,12 @@ The sidebar links to two demos:
 - `/buttons`: enabled and disabled button variants, plus icon-only and shortcut
   hint examples. The hint does not bind a shortcut.
 
-In the dialog demo, pick a starting state and mock pairing outcome before
-opening it. Use any non-empty pairing URL to try the
-1.5-second connecting state, success, or failure. Disconnect inside the dialog
-and enter the URL again to reconnect. Close the dialog to change or reset the
-starting state. The demo does not connect to an agent or save anything.
+In the dialog demo, pick a starting state before opening the dialog. You can
+change **Connection outcome** only for **Not connected (ready)**. For all other
+starting states, any pairing attempt succeeds. Use any non-empty pairing URL to
+try the 1.5-second connecting state, success, or failure. Disconnect inside the
+dialog and enter the URL again to reconnect. Close the dialog to change or reset
+the starting state. The demo does not connect to an agent or save anything.
 
 ```sh
 pnpm --filter ui-playground generate-routes

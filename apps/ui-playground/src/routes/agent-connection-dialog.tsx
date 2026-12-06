@@ -13,12 +13,17 @@ export const Route = createFileRoute("/agent-connection-dialog")({
 
 const demoClient = { name: "Claude Desktop", version: "1.4.0" };
 const disconnected = { status: "disconnected" } satisfies AgentConnectionState;
+const readySnapshot = {
+  label: "Not connected (ready)",
+  state: disconnected,
+  enabled: true,
+};
 const snapshots: {
   label: string;
   state: AgentConnectionState;
   enabled: boolean;
 }[] = [
-  { label: "Not connected (ready)", state: disconnected, enabled: true },
+  readySnapshot,
   {
     label: "Not connected (pairing disabled)",
     state: disconnected,
@@ -50,10 +55,13 @@ const snapshots: {
 function AgentConnectionDialogDemo() {
   const dialog = useRef<AgentConnectionHandle>(null);
   const cancelPairing = useRef<(() => void) | null>(null);
-  const [snapshot, setSnapshot] = useState(snapshots[0]);
+  const [snapshot, setSnapshot] =
+    useState<(typeof snapshots)[number]>(readySnapshot);
   const [state, setState] = useState(snapshot.state);
   const [dialogKey, setDialogKey] = useState(0);
-  const [pairingFails, setPairingFails] = useState(false);
+  const [failWhenReady, setFailWhenReady] = useState(false);
+  const canChooseOutcome = snapshot === readySnapshot;
+  const pairingFails = canChooseOutcome && failWhenReady;
 
   useEffect(() => () => cancelPairing.current?.(), []);
 
@@ -75,7 +83,7 @@ function AgentConnectionDialogDemo() {
           setState({
             status: "error",
             guidance:
-              "The mock pairing URL was not accepted. Set the mock outcome to Success to try again.",
+              "The mock pairing URL was not accepted. Close the dialog and set Connection outcome to Success to try again.",
           });
           reject(new Error("Mock pairing failed"));
         } else {
@@ -106,7 +114,8 @@ function AgentConnectionDialogDemo() {
       <h1 id="agent-demo-title">Agent connection dialog</h1>
       <section aria-labelledby="agent-demo-title">
         <p>
-          Choose a starting state and mock outcome before opening the dialog.
+          Choose a starting state before opening the dialog. The connection
+          outcome can only be changed for Not connected (ready).
         </p>
         <label>
           Starting state
@@ -125,11 +134,12 @@ function AgentConnectionDialogDemo() {
           </select>
         </label>
         <label>
-          Mock pairing outcome
+          Connection outcome
           <select
+            disabled={!canChooseOutcome}
             value={pairingFails ? "failure" : "success"}
             onChange={(event) =>
-              setPairingFails(event.target.value === "failure")
+              setFailWhenReady(event.target.value === "failure")
             }
           >
             <option value="success">Success</option>
@@ -138,7 +148,7 @@ function AgentConnectionDialogDemo() {
         </label>
         <p>
           Try <code>https://example.invalid/pair/demo</code> in the dialog. The
-          selected outcome applies to any non-empty value. Pairing takes 1.5
+          displayed outcome applies to any non-empty value. Pairing takes 1.5
           seconds and never contacts a server. To reconnect after disconnecting,
           submit the link again.
         </p>

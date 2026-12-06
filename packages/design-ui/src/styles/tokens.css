@@ -79,6 +79,11 @@
     background: var(--ui-color-foreground-primary);
     color: var(--ui-color-background-primary);
   }
+
+  :where(a, button):where(:focus, :focus-visible) {
+    outline: 2px solid var(--ui-color-foreground-primary);
+    outline-offset: 2px;
+  }
 }
 
 :where(html, [data-mode="default"]) {

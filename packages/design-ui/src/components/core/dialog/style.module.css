@@ -109,6 +109,7 @@
     justify-content: center;
     background: none;
     border: none;
+    border-radius: calc(infinity * 1px);
     block-size: 1.75rem;
     inline-size: 1.75rem;
     padding: 0;
