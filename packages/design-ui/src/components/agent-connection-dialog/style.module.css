@@ -19,12 +19,16 @@
   font-size: 0.75rem;
   font-weight: 500;
 
+  &[data-status="connecting"] {
+    color: var(--ui-color-information-accent);
+  }
+
   &[data-status="connected"] {
-    color: var(--color-syntax-green);
+    color: var(--ui-color-success-accent);
   }
 
   &[data-status="error"] {
-    color: var(--color-syntax-orange);
+    color: var(--ui-color-alert-accent);
   }
 }
 
@@ -66,7 +70,7 @@
   align-items: center;
   gap: 0.5rem;
   font-size: 0.8125rem;
-  color: var(--color-syntax-orange);
+  color: var(--ui-color-alert-accent);
 }
 
 .actions {

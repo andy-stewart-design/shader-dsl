@@ -21,6 +21,10 @@
     transparent 75%
   );
   --ui-color-default-border-strong: var(--ui-color-default-foreground-primary);
+
+  --ui-color-information-accent: light-dark(#2559df, #62a6f8);
+  --ui-color-success-accent: light-dark(#419240, #5bc860);
+  --ui-color-alert-accent: light-dark(#cf3334, #ec6364);
 }
 
 /*
