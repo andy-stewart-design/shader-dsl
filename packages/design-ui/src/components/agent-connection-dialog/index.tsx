@@ -1,4 +1,5 @@
 import {
+  useEffect,
   useImperativeHandle,
   useRef,
   useState,
@@ -22,12 +23,17 @@ export type AgentConnectionState =
       lastConnectedAt?: number;
       client?: { name: string; version: string };
     }
-  | { status: "error" };
+  | {
+      status: "error";
+      /** Optional user-facing plain text. Do not pass raw errors. */
+      guidance?: string;
+    };
 
 export interface AgentConnectionDialogProps {
   ref: Ref<AgentConnectionHandle>;
   state: AgentConnectionState;
   enabled: boolean;
+  /** Publish an error through state if the connection attempt rejects. */
   connect(pairingLink: string): Promise<void>;
   disconnect(): void;
 }
@@ -40,24 +46,53 @@ export default function AgentConnectionDialog({
   disconnect,
 }: AgentConnectionDialogProps) {
   const [pairingLink, setPairingLink] = useState("");
-  const [message, setMessage] = useState<string | null>(null);
+  const [validationMessage, setValidationMessage] = useState<string | null>(
+    null,
+  );
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const dialogRef = useRef<HTMLDialogElement | null>(null);
 
+  const [announcement, setAnnouncement] = useState<string | null>(null);
+
   const isConnecting = state.status === "connecting";
   const isConnected = state.status === "connected";
+
+  const guidance =
+    state.status === "error"
+      ? state.guidance?.trim() ||
+        "Check that your agent is running, then try connecting again."
+      : null;
+  const previous = useRef({ guidance, isDialogOpen });
+
+  useEffect(() => {
+    const before = previous.current;
+    previous.current = { guidance, isDialogOpen };
+    // Opening a dialog with existing guidance is not a new failure.
+    if (!isDialogOpen || !before.isDialogOpen || !dialogRef.current?.open)
+      return;
+    if (guidance !== before.guidance) {
+      if (guidance) setAnnouncement(guidance);
+      else
+        setAnnouncement((message) =>
+          message === before.guidance ? null : message,
+        );
+    }
+  }, [guidance, isDialogOpen]);
 
   function submit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     const link = pairingLink.trim();
     if (!link) {
-      setMessage("Paste a pairing link before connecting.");
+      const message = "Paste a pairing link before connecting.";
+      setValidationMessage(message);
+      setAnnouncement(message);
       return;
     }
-    setMessage(null);
+    setValidationMessage(null);
+    setAnnouncement(null);
     setPairingLink("");
     void connect(link).catch(() => {
-      setMessage("Needs attention. Check the pairing link and try again.");
+      // The caller reports connection failures through state.
     });
   }
 
@@ -73,7 +108,8 @@ export default function AgentConnectionDialog({
     if (!dialog) return;
     dialog.close();
     setIsDialogOpen(false);
-    setMessage(null);
+    setAnnouncement(null);
+    setValidationMessage(null);
   }
 
   useImperativeHandle(ref, () => ({ showModal, close: handleClose }), []);
@@ -84,7 +120,10 @@ export default function AgentConnectionDialog({
       aria-label="Agent connection"
       onClose={(event) => {
         // A queued close event can arrive after the dialog has reopened.
-        if (!event.currentTarget.open) setIsDialogOpen(false);
+        if (!event.currentTarget.open) {
+          setIsDialogOpen(false);
+          setAnnouncement(null);
+        }
       }}
     >
       <Dialog.Header onClose={handleClose}>
@@ -95,6 +134,7 @@ export default function AgentConnectionDialog({
           </span>
         </div>
       </Dialog.Header>
+      {guidance && <Dialog.Banner message={guidance} />}
       <Dialog.Content className={s.content}>
         {!isConnected && (
           <form onSubmit={submit} className={s.form}>
@@ -128,21 +168,10 @@ export default function AgentConnectionDialog({
             updateElapsedTime={isDialogOpen}
           />
         )}
-        {message && (
-          <p className={s.message} role="status">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-              <path
-                d="M12 7V12M12 16V17M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                vector-effect="non-scaling-stroke"
-              />
-            </svg>
-            {message}
-          </p>
-        )}
+        {validationMessage && <p className={s.message}>{validationMessage}</p>}
+        <div className={s.announcer} role="status">
+          {isDialogOpen && announcement}
+        </div>
       </Dialog.Content>
       {isConnected && (
         <Dialog.Footer>
@@ -162,7 +191,7 @@ function statusText(status: string) {
     case "connected":
       return "Connected";
     case "error":
-      return "Needs attention";
+      return "Connection problem";
     default:
       return "Not connected";
   }

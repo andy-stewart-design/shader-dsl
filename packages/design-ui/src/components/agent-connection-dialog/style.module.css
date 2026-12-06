@@ -66,11 +66,16 @@
 }
 
 .message {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
   font-size: 0.8125rem;
   color: var(--ui-color-alert-accent);
+}
+
+.announcer {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 .actions {

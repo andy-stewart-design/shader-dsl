@@ -5,6 +5,12 @@
 `state`, `enabled`, `connect`, and `disconnect` and opens the dialog through its
 React 19 ref.
 
+Connection failures are controlled by the host. If `connect` rejects, publish
+`{ status: "error" }` through `state`; the dialog handles the rejection but does
+not infer a failure from it. The error state shows default recovery guidance
+unless the host supplies non-blank `guidance`. Pass user-facing plain text, not
+raw error messages. Empty-input validation stays local to the dialog.
+
 The consuming app's Vite build (or an equivalent bundler) must process the
 package's TS/TSX and CSS Module imports. There is no package build. The app
 supplies React 19.

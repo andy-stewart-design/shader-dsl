@@ -1,6 +1,7 @@
 import { useRef, type ComponentProps, type ReactNode } from "react";
 import s from "./style.module.css";
 import IconClose from "../icons/close";
+import IconExclamationCircle from "../icons/exclamation-circle";
 
 interface Props extends ComponentProps<"dialog"> {
   type?: "modal" | "drawer";
@@ -11,6 +12,7 @@ function Root({
   type = "modal",
   align = "start",
   className,
+  children,
   onClick,
   onPointerDown,
   onPointerCancel,
@@ -59,7 +61,9 @@ function Root({
       className={cn(s.dialog, className)}
       data-type={type}
       data-align={align}
-    />
+    >
+      <div>{children}</div>
+    </dialog>
   );
 }
 
@@ -73,7 +77,7 @@ function Header({
   onClose: () => void;
 }) {
   return (
-    <div className={s.header}>
+    <div className={cn(s.header, s.section)}>
       <div className={s.title}>{title || children}</div>
       <button className={s.close} onClick={onClose} aria-label="Close dialog">
         <IconClose size={12} />
@@ -82,18 +86,39 @@ function Header({
   );
 }
 
+const bannerIcons = { warning: IconExclamationCircle };
+
+function Banner({
+  message,
+  type = "warning",
+}: {
+  message: string;
+  type?: "warning";
+}) {
+  const Icon = bannerIcons[type];
+  return (
+    <div className={s.section}>
+      <p className={s.banner} data-type={type}>
+        <Icon size={16} aria-hidden="true" />
+        {message}
+      </p>
+    </div>
+  );
+}
+
 function Content({ className, ...props }: ComponentProps<"div">) {
-  return <div {...props} className={cn(s.content, className)} />;
+  return <div {...props} className={cn(s.section, className)} />;
 }
 
 function Footer({ className, ...props }: ComponentProps<"div">) {
-  return <div {...props} className={cn(s.footer, className)} />;
+  return <div {...props} className={cn(s.footer, s.section, className)} />;
 }
 
 const Dialog = {
   Root,
   Header,
   Content,
+  Banner,
   Footer,
 };
 

@@ -40,7 +40,11 @@ const snapshots: {
     },
     enabled: true,
   },
-  { label: "Needs attention", state: { status: "error" }, enabled: true },
+  {
+    label: "Connection problem (default guidance)",
+    state: { status: "error" },
+    enabled: true,
+  },
 ];
 
 function AgentConnectionDialogDemo() {
@@ -57,7 +61,7 @@ function AgentConnectionDialogDemo() {
     cancelPairing.current?.();
     setSnapshot(next);
     setState(next.state);
-    // Reset the dialog's own input and error message as well as its props.
+    // Reset the dialog's own input and validation message as well as its props.
     setDialogKey((key) => key + 1);
   }
 
@@ -68,7 +72,11 @@ function AgentConnectionDialogDemo() {
       const timer = setTimeout(() => {
         cancelPairing.current = null;
         if (pairingFails) {
-          setState({ status: "error" });
+          setState({
+            status: "error",
+            guidance:
+              "The mock pairing URL was not accepted. Set the mock outcome to Success to try again.",
+          });
           reject(new Error("Mock pairing failed"));
         } else {
           setState({
@@ -129,9 +137,10 @@ function AgentConnectionDialogDemo() {
           </select>
         </label>
         <p>
-          Try <code>https://example.invalid/pair/demo</code> in the dialog. Any
-          non-empty value works: pairing takes 1.5 seconds and never contacts a
-          server. To reconnect after disconnecting, submit the link again.
+          Try <code>https://example.invalid/pair/demo</code> in the dialog. The
+          selected outcome applies to any non-empty value. Pairing takes 1.5
+          seconds and never contacts a server. To reconnect after disconnecting,
+          submit the link again.
         </p>
         <div className="playground-actions">
           <Button variant="primary" onClick={() => dialog.current?.showModal()}>
