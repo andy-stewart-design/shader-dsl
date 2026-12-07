@@ -59,6 +59,7 @@ function Root({
         pointerStartedOutside.current = false;
       }}
       className={cn(s.dialog, className)}
+      data-mode="overlay"
       data-type={type}
       data-align={align}
     >
@@ -98,7 +99,7 @@ function Banner({
   const Icon = bannerIcons[type];
   return (
     <div className={s.section}>
-      <p className={s.banner} data-type={type}>
+      <p className={s.banner} data-type={type} data-mode="alert">
         <Icon size={16} aria-hidden="true" />
         {message}
       </p>

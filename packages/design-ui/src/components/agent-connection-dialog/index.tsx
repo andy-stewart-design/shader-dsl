@@ -10,6 +10,7 @@ import { Dialog } from "../core/dialog/index.tsx";
 import ConnectionDetails from "./connection-details/index.tsx";
 import s from "./style.module.css";
 import Button from "../core/button/index.tsx";
+import IconExclamationCircle from "../core/icons/exclamation-circle/index.tsx";
 
 export type AgentConnectionHandle = { showModal(): void; close(): void };
 
@@ -91,7 +92,7 @@ export default function AgentConnectionDialog({
     setValidationMessage(null);
     setAnnouncement(null);
     setPairingLink("");
-    void connect(link).catch(() => {
+    connect(link).catch(() => {
       // The caller reports connection failures through state.
     });
   }
@@ -129,7 +130,7 @@ export default function AgentConnectionDialog({
       <Dialog.Header onClose={handleClose}>
         <div className={s.title}>
           <span>Agent</span>
-          <span className={s.status} data-status={state.status}>
+          <span className={s.status} data-mode={statusMode(state.status)}>
             {statusText(state.status)}
           </span>
         </div>
@@ -151,6 +152,7 @@ export default function AgentConnectionDialog({
                 autoComplete="off"
                 spellCheck={false}
                 disabled={!enabled || isConnecting}
+                autoFocus
               />
               <Button
                 type="submit"
@@ -161,6 +163,12 @@ export default function AgentConnectionDialog({
             </div>
           </form>
         )}
+        {validationMessage && (
+          <p className={s.message} data-mode="alert">
+            <IconExclamationCircle size={16} />
+            {validationMessage}
+          </p>
+        )}
         {isConnected && (
           <ConnectionDetails
             key={state.sessionId}
@@ -168,7 +176,6 @@ export default function AgentConnectionDialog({
             updateElapsedTime={isDialogOpen}
           />
         )}
-        {validationMessage && <p className={s.message}>{validationMessage}</p>}
         <div className={s.announcer} role="status">
           {isDialogOpen && announcement}
         </div>
@@ -194,5 +201,18 @@ function statusText(status: string) {
       return "Connection problem";
     default:
       return "Not connected";
+  }
+}
+
+function statusMode(status: string) {
+  switch (status) {
+    case "connecting":
+      return "information";
+    case "connected":
+      return "success";
+    case "error":
+      return "alert";
+    default:
+      return "surface";
   }
 }

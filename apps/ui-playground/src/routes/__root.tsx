@@ -31,7 +31,7 @@ const demos = linkOptions([
 function PlaygroundLayout() {
   return (
     <div className="playground-layout">
-      <aside className="playground-sidebar">
+      <aside className="playground-sidebar" data-mode="elevation">
         <header>
           <p>Design UI Components</p>
         </header>
@@ -39,7 +39,11 @@ function PlaygroundLayout() {
           <ul>
             {demos.map(({ label, ...options }) => (
               <li key={options.to}>
-                <Link {...options} activeOptions={{ exact: true }}>
+                <Link
+                  {...options}
+                  activeOptions={{ exact: true }}
+                  data-mode="overlay"
+                >
                   {label}
                 </Link>
               </li>

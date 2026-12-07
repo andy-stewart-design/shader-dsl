@@ -18,22 +18,23 @@
   font-size: 0.8125rem;
   font-weight: 500;
   line-height: 1.4;
-  color: var(--ui-color-foreground-primary);
+  color: var(--app-color-foreground-primary);
   user-select: none;
 
   &:focus-visible {
-    outline: 1.5px solid var(--editor-focus);
+    outline: 1.5px solid var(--app-color-border-strong);
     outline-offset: 1.5px;
   }
 
   &[data-variant="primary"] {
-    background: var(--ui-color-background-primary);
+    background: var(--app-color-background-inverted);
+    color: var(--app-color-foreground-inverted);
 
     &:disabled {
-      color: var(--ui-color-foreground-primary);
+      color: var(--app-color-foreground-inverted);
       background: color-mix(
         in srgb,
-        var(--ui-color-background-primary) 20%,
+        var(--app-color-background-inverted) 20%,
         transparent 80%
       );
     }
@@ -41,17 +42,17 @@
     &:not(:disabled):hover {
       background: color-mix(
         in srgb,
-        var(--ui-color-background-primary) 85%,
+        var(--app-color-background-inverted) 85%,
         transparent 15%
       );
     }
   }
 
   &[data-variant="secondary"] {
-    border: 1px solid var(--ui-color-border-medium);
+    border: 1px solid var(--app-color-border);
 
     &:disabled {
-      border: 1px solid var(--ui-color-border-subtle);
+      border: 1px solid var(--app-color-border-subtle);
     }
   }
 
@@ -61,13 +62,13 @@
   }
 
   &:disabled {
-    color: var(--ui-color-foreground-tertiary);
+    color: var(--app-color-foreground-tertiary);
   }
 
   &:not(:disabled):hover {
     background: color-mix(
       in srgb,
-      var(--ui-color-foreground-primary) 7%,
+      var(--app-color-foreground-primary) 7%,
       transparent 93%
     );
   }

@@ -112,7 +112,7 @@ function AgentConnectionDialogDemo() {
   return (
     <>
       <h1 id="agent-demo-title">Agent connection dialog</h1>
-      <section aria-labelledby="agent-demo-title">
+      <section aria-labelledby="agent-demo-title" data-mode="elevation">
         <p>
           Choose a starting state before opening the dialog. The connection
           outcome can only be changed for Not connected (ready).

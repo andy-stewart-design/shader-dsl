@@ -15,20 +15,12 @@
 }
 
 .status {
-  color: var(--ui-color-foreground-secondary);
+  color: var(--app-color-accent);
   font-size: 0.75rem;
   font-weight: 500;
 
-  &[data-status="connecting"] {
-    color: var(--ui-color-information-accent);
-  }
-
-  &[data-status="connected"] {
-    color: var(--ui-color-success-accent);
-  }
-
-  &[data-status="error"] {
-    color: var(--ui-color-alert-accent);
+  &[data-mode="surface"] {
+    color: var(--app-color-foreground-secondary);
   }
 }
 
@@ -43,7 +35,7 @@
 }
 
 .label {
-  color: var(--ui-color-foreground-secondary);
+  color: var(--app-color-foreground-secondary);
   font-size: 0.8125rem;
   user-select: none;
 }
@@ -53,21 +45,28 @@
   flex: 1;
   block-size: 2.5rem;
   padding: 0.5rem 0.625rem;
-  border: 1px solid var(--ui-color-border-subtle);
+  border: 1px solid var(--app-color-border-subtle);
   border-radius: 0.25rem;
-  background: var(--ui-color-background-secondary);
+  background: color-mix(
+    in srgb,
+    var(--app-color-foreground-primary) 3%,
+    transparent 97%
+  );
   color: inherit;
   font-size: 0.8125rem;
 
   &:is(:focus, :focus-visible) {
     outline: none;
-    border-color: var(--ui-color-border-strong);
+    border-color: var(--app-color-border-strong);
   }
 }
 
 .message {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   font-size: 0.8125rem;
-  color: var(--ui-color-alert-accent);
+  color: var(--app-color-accent);
 }
 
 .announcer {
