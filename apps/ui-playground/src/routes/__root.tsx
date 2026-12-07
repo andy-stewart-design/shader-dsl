@@ -31,7 +31,7 @@ const demos = linkOptions([
 function PlaygroundLayout() {
   return (
     <div className="playground-layout">
-      <aside className="playground-sidebar" data-mode="elevation">
+      <aside className="playground-sidebar" data-mode="surface">
         <header>
           <p>Design UI Components</p>
         </header>

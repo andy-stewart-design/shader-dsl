@@ -564,6 +564,10 @@ importers:
         version: 7.0.2
 
   packages/design-ui:
+    dependencies:
+      '@base-ui/react':
+        specifier: ^1.9.0
+        version: 1.9.0(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
     devDependencies:
       '@repo/typescript-config':
         specifier: workspace:*

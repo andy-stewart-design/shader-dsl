@@ -1,7 +1,7 @@
 # design-ui
 
 `design-ui` ships its TypeScript source. Its root entry point exports `Button`,
-`AgentConnectionDialog`, and the dialog's props, handle, and state types. The host supplies
+`Select`, `AgentConnectionDialog`, and their public types. The host supplies
 `state`, `enabled`, `connect`, and `disconnect` and opens the dialog through its
 React 19 ref.
 
@@ -14,6 +14,16 @@ raw error messages. Empty-input validation stays local to the dialog.
 The consuming app's Vite build (or an equivalent bundler) must process the
 package's TS/TSX and CSS Module imports. There is no package build. The app
 supplies React 19.
+
+## Select
+
+`Select` is a controlled single-choice field. Pass `options` with readable
+`label` strings and unique, stable `value` strings, the selected `value`, and
+`onValueChange`. To label the field, pass an `id` matching a visible
+`<label htmlFor={...}>`, or supply `aria-label` when there is no visible label.
+Set `disabled` to prevent changes while still displaying the selected label.
+`SelectProps` and `SelectOption` are available from the package root.
+The popup is portaled to `body`, so apply shared theme tokens at document level.
 
 ## Host styling
 

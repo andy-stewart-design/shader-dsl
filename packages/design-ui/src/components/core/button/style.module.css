@@ -79,7 +79,7 @@
 }
 
 .shortcut {
-  color: var(--editor-comment);
+  color: var(--app-color-foreground-secondary);
   white-space: nowrap;
 
   kbd {

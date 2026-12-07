@@ -23,7 +23,7 @@
   --app-color-surface-border-strong: var(
     --app-color-surface-foreground-primary
   );
-  --app-color-surface-accent: light-dark(#ececea, #07090a);
+  --app-color-surface-accent: light-dark(#07090a, #ededed);
 
   --app-color-elevation-background: light-dark(#f7f7f7, #0e1012);
 

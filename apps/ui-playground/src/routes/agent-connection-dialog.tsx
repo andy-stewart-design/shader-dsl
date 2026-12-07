@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import {
   AgentConnectionDialog,
   Button,
+  Select,
   type AgentConnectionHandle,
   type AgentConnectionState,
 } from "design-ui";
@@ -14,27 +15,32 @@ export const Route = createFileRoute("/agent-connection-dialog")({
 const demoClient = { name: "Claude Desktop", version: "1.4.0" };
 const disconnected = { status: "disconnected" } satisfies AgentConnectionState;
 const readySnapshot = {
+  value: "ready",
   label: "Not connected (ready)",
   state: disconnected,
   enabled: true,
 };
 const snapshots: {
+  value: string;
   label: string;
   state: AgentConnectionState;
   enabled: boolean;
 }[] = [
   readySnapshot,
   {
+    value: "pairing-disabled",
     label: "Not connected (pairing disabled)",
     state: disconnected,
     enabled: false,
   },
   {
+    value: "connecting",
     label: "Connecting (stays here)",
     state: { status: "connecting" },
     enabled: true,
   },
   {
+    value: "connected",
     label: "Connected (with session details)",
     state: {
       status: "connected",
@@ -46,11 +52,17 @@ const snapshots: {
     enabled: true,
   },
   {
+    value: "error",
     label: "Connection problem (default guidance)",
     state: { status: "error" },
     enabled: true,
   },
 ];
+
+const outcomes = [
+  { value: "success", label: "Success" },
+  { value: "failure", label: "Failure" },
+] as const;
 
 function AgentConnectionDialogDemo() {
   const dialog = useRef<AgentConnectionHandle>(null);
@@ -117,35 +129,28 @@ function AgentConnectionDialogDemo() {
           Choose a starting state before opening the dialog. The connection
           outcome can only be changed for Not connected (ready).
         </p>
-        <label>
-          Starting state
-          <select
-            value={snapshot.label}
-            onChange={(event) => {
-              const next = snapshots.find(
-                ({ label }) => label === event.target.value,
-              );
+        <div className="playground-field">
+          <label htmlFor="starting-state">Starting state</label>
+          <Select
+            id="starting-state"
+            options={snapshots}
+            value={snapshot.value}
+            onValueChange={(value) => {
+              const next = snapshots.find((entry) => entry.value === value);
               if (next) applySnapshot(next);
             }}
-          >
-            {snapshots.map(({ label }) => (
-              <option key={label}>{label}</option>
-            ))}
-          </select>
-        </label>
-        <label>
-          Connection outcome
-          <select
+          />
+        </div>
+        <div className="playground-field">
+          <label htmlFor="connection-outcome">Connection outcome</label>
+          <Select
+            id="connection-outcome"
+            options={outcomes}
             disabled={!canChooseOutcome}
             value={pairingFails ? "failure" : "success"}
-            onChange={(event) =>
-              setFailWhenReady(event.target.value === "failure")
-            }
-          >
-            <option value="success">Success</option>
-            <option value="failure">Failure</option>
-          </select>
-        </label>
+            onValueChange={(value) => setFailWhenReady(value === "failure")}
+          />
+        </div>
         <p>
           Try <code>https://example.invalid/pair/demo</code> in the dialog. The
           displayed outcome applies to any non-empty value. Pairing takes 1.5
