@@ -1,5 +1,6 @@
 import { useRef } from "react";
-import AgentConnectionDialog, {
+import {
+  AgentConnectionDialog,
   type AgentConnectionHandle,
 } from "#/components/agent-connection-dialog";
 import { useAgentConnectionState } from "#/stores/agent";
