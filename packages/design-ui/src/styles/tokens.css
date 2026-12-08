@@ -4,40 +4,41 @@
  * A theme element without an explicit scope acts as a primary surface.
  */
 :root {
-  --app-color-surface-background: light-dark(#ffffff, #07090a);
-  --app-color-surface-background-inverted: light-dark(#07090a, #ececea);
-  --app-color-surface-foreground-primary: light-dark(#07090a, #ededed);
-  --app-color-surface-foreground-secondary: light-dark(#666, #8b8b8b);
-  --app-color-surface-foreground-tertiary: light-dark(#999, #666);
-  --app-color-surface-foreground-inverted: light-dark(#ececea, #07090a);
-  --app-color-surface-border-subtle: color-mix(
+  --ui-color-surface-background: light-dark(#ffffff, #07090a);
+  --ui-color-surface-background-inverted: light-dark(#07090a, #ececea);
+  --ui-color-surface-background-accent: light-dark(#07090a, #ececea);
+  --ui-color-surface-on-background-accent: light-dark(#ececea, #07090a);
+  --ui-color-surface-on-background-inverted: light-dark(#ececea, #07090a);
+  --ui-color-surface-foreground-primary: light-dark(#07090a, #ededed);
+  --ui-color-surface-foreground-secondary: light-dark(#666, #8b8b8b);
+  --ui-color-surface-foreground-tertiary: light-dark(#999, #666);
+  --ui-color-surface-foreground-accent: light-dark(#07090a, #ededed);
+  --ui-color-surface-border-subtle: color-mix(
     in srgb,
-    var(--app-color-surface-foreground-primary) 10%,
+    var(--ui-color-surface-foreground-primary) 10%,
     transparent 90%
   );
-  --app-color-surface-border: color-mix(
+  --ui-color-surface-border: color-mix(
     in srgb,
-    var(--app-color-surface-foreground-primary) 25%,
+    var(--ui-color-surface-foreground-primary) 25%,
     transparent 75%
   );
-  --app-color-surface-border-strong: var(
-    --app-color-surface-foreground-primary
-  );
-  --app-color-surface-accent: light-dark(#07090a, #ededed);
+  --ui-color-surface-border-strong: var(--ui-color-surface-foreground-primary);
+  --ui-color-surface-border-accent: var(--ui-color-surface-foreground-primary);
 
-  --app-color-elevation-background: light-dark(#f7f7f7, #0e1012);
+  --ui-color-elevation-background: light-dark(#f7f7f7, #0e1012);
 
-  --app-color-overlay-background: light-dark(#ffffff, #141719);
+  --ui-color-overlay-background: light-dark(#ffffff, #141719);
 
-  --app-color-information-accent: light-dark(#2559df, #62a6f8);
+  --ui-color-information-foreground-accent: light-dark(#2559df, #62a6f8);
 
-  --app-color-success-accent: light-dark(#419240, #5bc860);
+  --ui-color-success-foreground-accent: light-dark(#419240, #5bc860);
 
-  --app-color-alert-background: light-dark(#fcecea, #170a08);
-  --app-color-alert-foreground-primary: light-dark(#170a08, #fbeaed);
-  --app-color-alert-foreground-secondary: light-dark(#5a4e4c, #b4a8a8);
-  --app-color-alert-border: light-dark(#f5c4c2, #6a2b25);
-  --app-color-alert-accent: light-dark(#cf3334, #ec6364);
+  --ui-color-alert-background: light-dark(#fcecea, #170a08);
+  --ui-color-alert-foreground-primary: light-dark(#170a08, #fbeaed);
+  --ui-color-alert-foreground-secondary: light-dark(#5a4e4c, #b4a8a8);
+  --ui-color-alert-border: light-dark(#f5c4c2, #6a2b25);
+  --ui-color-alert-foreground-accent: light-dark(#cf3334, #ec6364);
 }
 
 /*
@@ -73,40 +74,43 @@
  * SEMANTIC TOKEN MAPPING
  */
 :where(html, [data-mode="surface"]) {
-  --app-color-background: var(--app-color-surface-background);
-  --app-color-background-inverted: var(--app-color-surface-background-inverted);
-  --app-color-foreground-primary: var(--app-color-surface-foreground-primary);
-  --app-color-foreground-secondary: var(
-    --app-color-surface-foreground-secondary
+  --ui-color-background: var(--ui-color-surface-background);
+  --ui-color-background-accent: var(--ui-color-surface-background-accent);
+  --ui-color-background-inverted: var(--ui-color-surface-background-inverted);
+  --ui-color-on-background-accent: var(--ui-color-surface-on-background-accent);
+  --ui-color-on-background-inverted: var(
+    --ui-color-surface-on-background-inverted
   );
-  --app-color-foreground-tertiary: var(--app-color-surface-foreground-tertiary);
-  --app-color-foreground-inverted: var(--app-color-surface-foreground-inverted);
-  --app-color-border: var(--app-color-surface-border);
-  --app-color-border-subtle: var(--app-color-surface-border-subtle);
-  --app-color-border-strong: var(--app-color-surface-border-strong);
-  --app-color-accent: var(--app-color-surface-accent);
+  --ui-color-foreground-primary: var(--ui-color-surface-foreground-primary);
+  --ui-color-foreground-secondary: var(--ui-color-surface-foreground-secondary);
+  --ui-color-foreground-tertiary: var(--ui-color-surface-foreground-tertiary);
+  --ui-color-foreground-accent: var(--ui-color-surface-foreground-accent);
+  --ui-color-border: var(--ui-color-surface-border);
+  --ui-color-border-subtle: var(--ui-color-surface-border-subtle);
+  --ui-color-border-strong: var(--ui-color-surface-border-strong);
+  --ui-color-border-accent: var(--ui-color-surface-border-accent);
 }
 
 :where([data-mode="elevation"]) {
-  --app-color-background: var(--app-color-elevation-background);
+  --ui-color-background: var(--ui-color-elevation-background);
 }
 
 :where([data-mode="overlay"]) {
-  --app-color-background: var(--app-color-overlay-background);
+  --ui-color-background: var(--ui-color-overlay-background);
 }
 
 :where([data-mode="information"]) {
-  --app-color-accent: var(--app-color-information-accent);
+  --ui-color-foreground-accent: var(--ui-color-information-foreground-accent);
 }
 
 :where([data-mode="success"]) {
-  --app-color-accent: var(--app-color-success-accent);
+  --ui-color-foreground-accent: var(--ui-color-success-foreground-accent);
 }
 
 :where([data-mode="alert"]) {
-  --app-color-background: var(--app-color-alert-background);
-  --app-color-foreground-primary: var(--app-color-alert-foreground-primary);
-  --app-color-foreground-secondary: var(--app-color-alert-foreground-secondary);
-  --app-color-border: var(--app-color-alert-border);
-  --app-color-accent: var(--app-color-alert-accent);
+  --ui-color-background: var(--ui-color-alert-background);
+  --ui-color-foreground-primary: var(--ui-color-alert-foreground-primary);
+  --ui-color-foreground-secondary: var(--ui-color-alert-foreground-secondary);
+  --ui-color-border: var(--ui-color-alert-border);
+  --ui-color-foreground-accent: var(--ui-color-alert-foreground-accent);
 }

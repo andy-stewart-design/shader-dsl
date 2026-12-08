@@ -7,8 +7,8 @@
 }
 
 .playground-sidebar {
-  background: var(--app-color-background);
-  border-inline-end: 1px solid var(--app-color-border-subtle);
+  background: var(--ui-color-background);
+  border-inline-end: 1px solid var(--ui-color-border-subtle);
 
   header {
     padding: 1rem 1rem 0.75rem;
@@ -17,7 +17,7 @@
   p {
     font-size: 0.75rem;
     font-weight: 500;
-    color: var(--app-color-foreground-secondary);
+    color: var(--ui-color-foreground-secondary);
   }
 
   ul {
@@ -34,13 +34,13 @@
     font-size: 0.875rem;
     font-weight: 500;
     text-decoration: none;
-    color: var(--app-color-foreground-primary);
+    color: var(--ui-color-foreground-primary);
 
     &[aria-current="page"] {
       background: linear-gradient(
         to right,
-        var(--app-color-background) calc(100% - 2px),
-        var(--app-color-border-strong) calc(100% - 2px)
+        var(--ui-color-background) calc(100% - 2px),
+        var(--ui-color-border-strong) calc(100% - 2px)
       );
     }
   }
@@ -54,7 +54,7 @@
 
   .playground-sidebar {
     border-inline-end: 0;
-    border-block-end: 1px solid var(--app-color-border-subtle);
+    border-block-end: 1px solid var(--ui-color-border-subtle);
   }
 }
 
@@ -74,13 +74,13 @@
   display: grid;
   gap: 1rem;
   padding: 1rem;
-  background: var(--app-color-background);
-  border: 1px solid var(--app-color-border-subtle);
+  background: var(--ui-color-background);
+  border: 1px solid var(--ui-color-border-subtle);
   border-radius: 1rem;
 }
 
 .playground section p {
-  color: var(--app-color-foreground-secondary);
+  color: var(--ui-color-foreground-secondary);
 }
 
 .playground-field {

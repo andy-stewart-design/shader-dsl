@@ -18,23 +18,23 @@
   font-size: 0.8125rem;
   font-weight: 500;
   line-height: 1.4;
-  color: var(--app-color-foreground-primary);
+  color: var(--ui-color-foreground-primary);
   user-select: none;
 
   &:focus-visible {
-    outline: 1.5px solid var(--app-color-border-strong);
+    outline: 1.5px solid var(--ui-color-border-strong);
     outline-offset: 1.5px;
   }
 
   &[data-variant="primary"] {
-    background: var(--app-color-background-inverted);
-    color: var(--app-color-foreground-inverted);
+    background: var(--ui-color-background-accent);
+    color: var(--ui-color-on-background-accent);
 
     &:disabled {
-      color: var(--app-color-foreground-inverted);
+      color: var(--ui-color-on-background-accent);
       background: color-mix(
         in srgb,
-        var(--app-color-background-inverted) 20%,
+        var(--ui-color-background-accent) 20%,
         transparent 80%
       );
     }
@@ -42,17 +42,17 @@
     &:not(:disabled):hover {
       background: color-mix(
         in srgb,
-        var(--app-color-background-inverted) 85%,
+        var(--ui-color-background-accent) 85%,
         transparent 15%
       );
     }
   }
 
   &[data-variant="secondary"] {
-    border: 1px solid var(--app-color-border);
+    border: 1px solid var(--ui-color-border);
 
     &:disabled {
-      border: 1px solid var(--app-color-border-subtle);
+      border: 1px solid var(--ui-color-border-subtle);
     }
   }
 
@@ -62,13 +62,13 @@
   }
 
   &:disabled {
-    color: var(--app-color-foreground-tertiary);
+    color: var(--ui-color-foreground-tertiary);
   }
 
   &:not(:disabled):hover {
     background: color-mix(
       in srgb,
-      var(--app-color-foreground-primary) 7%,
+      var(--ui-color-foreground-primary) 7%,
       transparent 93%
     );
   }
@@ -79,7 +79,7 @@
 }
 
 .shortcut {
-  color: var(--app-color-foreground-secondary);
+  color: var(--ui-color-foreground-secondary);
   white-space: nowrap;
 
   kbd {
