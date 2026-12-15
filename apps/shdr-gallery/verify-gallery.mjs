@@ -74,12 +74,13 @@ try {
   const links = page.locator("a.shader-card");
   assert.equal(
     await links.count(),
-    8,
-    "gallery index should list eight shaders",
+    9,
+    "gallery index should list nine shaders",
   );
   const hrefs = await links.evaluateAll((elements) =>
     elements.map((element) => element.getAttribute("href")),
   );
+  assert.ok(hrefs.includes("/shaders/rgb-silk-halftone/"));
   assert.ok(hrefs.every((href) => href?.startsWith("/shaders/")));
   await assertNoHorizontalOverflow(page, "gallery index");
 
@@ -133,10 +134,7 @@ try {
         await tab.getAttribute("id"),
         `${label} panel should be labelled by its tab`,
       );
-      assert.match(
-        await panel.textContent(),
-        new RegExp(escapeRegExp(marker)),
-      );
+      assert.match(await panel.textContent(), new RegExp(escapeRegExp(marker)));
       const highlightedCode = panel.locator("pre.syntax-code");
       assert.equal(await highlightedCode.count(), 1);
       assert.equal(
@@ -155,7 +153,7 @@ try {
     throw new Error(`Gallery browser errors:\n${browserErrors.join("\n")}`);
   }
   console.log(
-    "Gallery smoke check passed: eight links, eight previews, three tabs, mobile layout.",
+    "Gallery smoke check passed: nine links, nine previews, three tabs, mobile layout.",
   );
 } finally {
   await browser?.close();

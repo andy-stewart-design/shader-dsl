@@ -9,6 +9,7 @@ import {
   infiniteArtifact,
   mobyArtifact,
   plasmaArtifact,
+  rgbSilkArtifact,
   screamArtifact,
 } from "./artifacts.mjs";
 import type { CompiledFragmentArtifact } from "shdr";
@@ -112,6 +113,15 @@ const definitions: readonly ReferenceDefinition[] = [
       "A spectral ring with sharp angular bands and a soft halo against a dark field.",
     sourceFile: "chromatic-ring.shdr.ts",
     artifact: chromaticRingArtifact,
+  },
+  {
+    slug: "rgb-silk-halftone",
+    title: "RGB Silk Halftone",
+    number: "09",
+    description:
+      "A flowing silk pattern made from a tilted grid of split red, green, and blue dots.",
+    sourceFile: "rgb-silk-halftone.shdr.ts",
+    artifact: rgbSilkArtifact,
   },
 ];
 
