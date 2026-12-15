@@ -9,11 +9,11 @@
   transition: background 0.1s ease;
   background: linear-gradient(
     to right,
-    var(--color-surface-foreground-primary) var(--progress),
-    var(--color-surface-background-primary) var(--progress),
-    var(--color-surface-background-primary) 100%
+    var(--ui-color-foreground-primary) var(--progress),
+    color-mix(in srgb, var(--ui-color-foreground-primary) 3%, transparent 97%)
+      var(--progress)
   );
-  border: 1px solid var(--editor-border);
+  box-shadow: inset 0px 0px 0px 1px var(--ui-color-border);
 
   /* Customizing the Thumb (Chrome, Safari, Opera, Edge) */
   &::-webkit-slider-thumb {
@@ -22,8 +22,8 @@
     width: 20px;
     height: 20px;
     border-radius: 50%;
-    background-color: var(--color-surface-foreground-primary);
-    border: 2px solid var(--color-surface-background-secondary);
+    background-color: var(--ui-color-foreground-primary);
+    border: 2px solid var(--ui-color-background);
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
     transition:
       transform 0.1s ease,
@@ -32,7 +32,6 @@
 
   &::-webkit-slider-thumb:hover {
     transform: scale(1.1);
-    background-color: #f8fafc;
   }
 
   /* Customizing the Thumb (Firefox) */

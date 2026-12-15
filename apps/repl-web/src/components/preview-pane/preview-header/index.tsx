@@ -16,7 +16,7 @@ export default function PreviewHeader() {
   const PlaybackIcon = playing ? IconPause : IconPlay;
 
   return (
-    <div className={s.header}>
+    <div className={s.header} data-mode="elevation">
       <button
         className={s.button}
         type="button"
