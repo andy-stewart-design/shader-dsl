@@ -76,21 +76,24 @@ are exported from the package root.
 
 `ThemeButton` uses the shared `Button` styles and native button props. It
 normally uses `type="button"` and skips toggling if your `onClick` calls
-`preventDefault()`. Add your own visible text or `aria-label`; neither component
-supplies a label. The optional `ThemeIcon` is decorative and shows the theme the
-button will switch to. It reserves space without showing a symbol while the
-initial theme is unknown. Apps can compose these primitives into their own
-controls:
+`preventDefault()`. For ordinary buttons, provide visible text or an accessible
+name. With `iconOnly` and neither `aria-label` nor `aria-labelledby`,
+`ThemeButton` supplies a label based on the destination: “Switch to light mode”
+or “Switch to dark mode.” On the server and during initial hydration, it uses
+“Switch color theme.” When the button generates a label, it also uses that label
+as the native tooltip unless you provide a `title`. Pass `title=""` to opt out.
+Supplying your own ARIA name does not generate a tooltip.
+
+The optional `ThemeIcon` is decorative and shows the theme the button will
+switch to. It reserves space without showing a symbol while the initial theme
+is unknown. Apps can compose these primitives into their own controls:
 
 ```tsx
-import { ThemeButton, ThemeIcon, ThemeProvider, useTheme } from "designer-ui";
+import { ThemeButton, ThemeIcon, ThemeProvider } from "designer-ui";
 
 function ThemeControl() {
-  const { nextTheme } = useTheme();
-  const label = nextTheme ? `Switch to ${nextTheme} theme` : "Toggle theme";
-
   return (
-    <ThemeButton iconOnly aria-label={label} title={label}>
+    <ThemeButton iconOnly>
       <ThemeIcon size={16} />
     </ThemeButton>
   );

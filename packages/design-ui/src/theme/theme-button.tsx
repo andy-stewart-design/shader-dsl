@@ -10,11 +10,20 @@ export function ThemeButton({
   type = "button",
   ...props
 }: ThemeButtonProps) {
-  const { toggleTheme } = useTheme();
+  const { nextTheme, toggleTheme } = useTheme();
+  const label =
+    props.iconOnly === true &&
+    props["aria-label"] == null &&
+    props["aria-labelledby"] == null
+      ? nextTheme
+        ? `Switch to ${nextTheme} mode`
+        : "Switch color theme"
+      : undefined;
 
   return (
     <Button
       {...props}
+      {...(label && { "aria-label": label, title: props.title ?? label })}
       type={type}
       onClick={(event) => {
         onClick?.(event);
