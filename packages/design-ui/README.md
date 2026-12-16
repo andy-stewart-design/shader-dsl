@@ -34,8 +34,8 @@ To opt in to the shared global styles, start your app stylesheet with:
 ```
 
 Importing components alone does not load these global styles. The stylesheet
-sets a dark color scheme, page background and foreground, system font, and line
-height on `:root`. It sets border-box sizing, removes default margins except on
+sets an OS-aware color scheme, page background and foreground, system font, and
+line height. It sets border-box sizing, removes default margins except on
 native dialogs, makes form controls inherit the font, and renders SVGs as blocks.
 
 Add your own `:root` rules after the import to override the defaults, or set
@@ -57,3 +57,14 @@ source. To verify distribution, run `pnpm pack --pack-destination <temp-dir>`
 from this package and inspect the archive. When integrating into an app, test
 its production build with both a `workspace:*` dependency and the packed `.tgz`
 installed in a separate consumer, so the workspace link can't hide missing files.
+
+## Theme state
+
+Mount one `ThemeProvider` per document. `useTheme` exposes `currentTheme`,
+`nextTheme`, and `toggleTheme()`. Both theme values are `null` on the server and
+through the initial hydration render; `toggleTheme()` does nothing until the
+client subscription starts. After that, both values are `light` or `dark`.
+The provider uses the existing global stylesheet: it sets `data-scheme` on
+`<html>` only for an explicit override. Otherwise CSS follows the OS preference.
+The storage key and accepted theme values live in `src/theme/theme-store.ts`.
+The provider and hook are not yet exported from the package root.
