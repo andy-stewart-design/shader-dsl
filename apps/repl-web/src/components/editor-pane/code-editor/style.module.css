@@ -7,10 +7,10 @@
 }
 
 .codeEditor[data-evaluated="true"] :global(.cm-line) {
-  background: var(--color-surface-background-inverse-primary) !important;
+  background: var(--ui-color-background-inverted) !important;
   width: max-content;
 
   & * {
-    color: var(--color-surface-foreground-inverse) !important;
+    color: var(--ui-color-on-background-inverted) !important;
   }
 }

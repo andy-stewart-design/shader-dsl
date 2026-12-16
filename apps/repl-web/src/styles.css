@@ -6,38 +6,26 @@
 
 /* Core Design Tokens */
 :root {
-  --color-surface-background-primary: #000000;
   --color-surface-background-secondary: #0c0c0c;
-  --color-surface-background-tertiary: #131313;
-  --color-surface-background-quaternary: #181818;
-  --color-surface-background-inverse-primary: #ededed;
-  --color-surface-background-inverse-secondary: #cdcdcd;
-
   --color-surface-foreground-primary: #ededed;
   --color-surface-foreground-secondary: #a1a1a1;
-  --color-surface-foreground-tertiary: #737373;
-  --color-surface-foreground-tertiary: #737373;
   --color-surface-foreground-disabled: #454545;
-  --color-surface-foreground-inverse: var(--color-surface-background-primary);
 
-  --color-surface-border-subtle: #252525;
-  --color-surface-border-strong: var(--color-surface-foreground-primary);
-
-  --color-syntax-orange: #ffd5c4;
-  --color-syntax-green: #baefb0;
-  --color-syntax-teal: #a2f0e0;
-  --color-syntax-blue: #9fd9ff;
-  --color-syntax-purple: #c3b9ff;
+  --color-syntax-orange: light-dark(#fe640b, #ffd5c4);
+  --color-syntax-green: light-dark(#40a02b, #baefb0);
+  --color-syntax-teal: light-dark(#179299, #a2f0e0);
+  --color-syntax-blue: light-dark(#04a5e5, #9fd9ff);
+  --color-syntax-purple: light-dark(#7287fd, #c3b9ff);
 
   color-scheme: light dark;
-  background-color: var(--color-surface-background-primary);
-  color: var(--color-surface-foreground-primary);
+  background-color: var(--ui-color-background);
+  color: var(--ui-color-foreground-primary);
 }
 
 /* Editor Design Tokens */
 :root {
-  --editor-background: var(--color-surface-background-secondary);
-  --editor-foreground: var(--color-surface-foreground-primary);
+  --editor-background: transparent;
+  --editor-foreground: var(--ui-color-foreground-primary);
   --editor-font-family:
     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
     monospace;
@@ -46,12 +34,12 @@
   --editor-padding: 8px;
   --editor-focus: var(--color-surface-foreground-primary);
   --editor-focus-outline: none;
-  --editor-cursor: var(--color-surface-foreground-primary);
-  --editor-border: var(--color-surface-border-subtle);
+  --editor-cursor: var(--ui-color-foreground-primary);
+  --editor-border: var(--ui-color-border-subtle);
   --editor-selection: #252525;
-  --editor-selection-inactive: var(--color-surface-background-quaternary);
+  --editor-selection-inactive: var(--ui-color-foreground-quaternary);
   --editor-gutter-background: var(--editor-background);
-  --editor-gutter-foreground: var(--color-surface-foreground-disabled);
+  --editor-gutter-foreground: var(--ui-color-foreground-quaternary);
   --editor-gutter-border: none;
   --editor-gutter-active-line-background: var(--editor-active-line);
   --editor-active-line: rgb(255 255 255 / 0.03);
@@ -64,16 +52,16 @@
   --editor-control-background: #161719;
   --editor-control-hover: #85befd26;
   --editor-control-radius: 0.125rem;
-  --editor-keyword: var(--color-surface-foreground-tertiary);
-  --editor-property: var(--color-surface-foreground-primary);
+  --editor-keyword: var(--ui-color-foreground-quaternary);
+  --editor-property: var(--ui-color-foreground-primary);
   --editor-function: var(--color-syntax-blue);
   --editor-type: var(--color-syntax-teal);
   --editor-string: var(--color-syntax-orange);
   --editor-literal: var(--color-syntax-green);
   --editor-escape: #f5ffa8;
   --editor-operator: var(--color-syntax-purple);
-  --editor-punctuation: var(--color-surface-foreground-tertiary);
-  --editor-comment: var(--color-surface-foreground-disabled);
+  --editor-punctuation: var(--ui-color-foreground-tertiary);
+  --editor-comment: var(--ui-color-foreground-quaternary);
   --editor-meta: #b9b6fc;
-  --editor-invalid: var(--color-surface-foreground-tertiary);
+  --editor-invalid: var(--ui-color-foreground-tertiary);
 }

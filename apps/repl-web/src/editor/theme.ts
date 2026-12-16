@@ -8,7 +8,7 @@ export const editorTheme = EditorView.theme(
     "&": {
       height: "100%",
       minHeight: "0",
-      colorScheme: "dark",
+      // colorScheme: "light dark",
       backgroundColor: "var(--editor-background)",
       color: "var(--editor-foreground)",
       fontSize: "var(--editor-font-size)",

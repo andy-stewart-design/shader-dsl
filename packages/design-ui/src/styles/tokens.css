@@ -11,7 +11,8 @@
   --ui-color-surface-on-background-inverted: light-dark(#ececea, #07090a);
   --ui-color-surface-foreground-primary: light-dark(#07090a, #ededed);
   --ui-color-surface-foreground-secondary: light-dark(#666, #8b8b8b);
-  --ui-color-surface-foreground-tertiary: light-dark(#999, #666);
+  --ui-color-surface-foreground-tertiary: light-dark(#8b8b8b, #7a7a7a);
+  --ui-color-surface-foreground-quaternary: light-dark(#999, #666);
   --ui-color-surface-foreground-accent: light-dark(#07090a, #ededed);
   --ui-color-surface-border-subtle: color-mix(
     in srgb,
@@ -84,6 +85,9 @@
   --ui-color-foreground-primary: var(--ui-color-surface-foreground-primary);
   --ui-color-foreground-secondary: var(--ui-color-surface-foreground-secondary);
   --ui-color-foreground-tertiary: var(--ui-color-surface-foreground-tertiary);
+  --ui-color-foreground-quaternary: var(
+    --ui-color-surface-foreground-quaternary
+  );
   --ui-color-foreground-accent: var(--ui-color-surface-foreground-accent);
   --ui-color-border: var(--ui-color-surface-border);
   --ui-color-border-subtle: var(--ui-color-surface-border-subtle);

@@ -15,7 +15,7 @@
   flex-wrap: wrap;
   gap: 0.75rem 1rem;
   padding: 0.75rem 1rem 0.875rem;
-  border-block-end: 1px solid var(--color-surface-border-subtle);
+  border-block-end: 1px solid var(--ui-color-border-subtle);
 }
 
 .name {
@@ -37,7 +37,7 @@
 }
 
 .timestamp {
-  color: var(--color-surface-foreground-secondary);
+  color: var(--ui-color-foreground-secondary);
   font-size: 0.6875rem;
   font-weight: 400;
 }
@@ -51,26 +51,26 @@
 
 .action {
   padding: 0.35rem;
-  border: 1px solid var(--color-surface-border-subtle);
+  border: 1px solid var(--ui-color-border-subtle);
   border-radius: 0.25rem;
-  background: var(--color-surface-background-secondary);
+  background: var(--ui-color-background-secondary);
   color: inherit;
   font-size: 0.75rem;
   border-color: transparent;
   background: transparent;
-  color: var(--color-surface-foreground-secondary);
+  color: var(--ui-color-foreground-secondary);
 
   &:hover:not(:disabled) {
-    color: var(--color-surface-foreground-primary);
+    color: var(--ui-color-foreground-primary);
   }
 
   &:focus-visible:not(:disabled) {
-    color: var(--color-surface-foreground-primary);
-    outline: 2px solid var(--color-surface-foreground-primary);
+    color: var(--ui-color-foreground-primary);
+    outline: 2px solid var(--ui-color-foreground-primary);
   }
 
   &:disabled {
-    color: var(--color-surface-foreground-disabled);
+    color: var(--ui-color-foreground-tertiary);
     cursor: default;
   }
 

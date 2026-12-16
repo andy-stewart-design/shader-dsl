@@ -4,8 +4,8 @@
   display: flex;
   gap: 0.25rem;
   min-width: 0;
-  border-bottom: 1px solid var(--editor-border);
-  background: var(--editor-background);
+  border-bottom: 1px solid var(--ui-color-border-subtle);
+  background: var(--ui-color-background);
   padding-inline: 1rem;
 }
 
@@ -35,13 +35,13 @@
   padding: 0.625rem 0.875rem;
   border: 0;
   background: transparent;
-  color: var(--color-surface-foreground-tertiary);
+  color: var(--ui-color-foreground-tertiary);
   font: inherit;
   font-size: 0.875rem;
   font-weight: 500;
 
   &[data-active] {
-    color: var(--editor-foreground);
+    color: var(--ui-color-foreground-primary);
 
     &::after {
       position: absolute;
@@ -49,13 +49,13 @@
       bottom: -1px;
       left: 0;
       height: 2px;
-      background: var(--editor-foreground);
+      background: var(--ui-color-foreground-primary);
       content: "";
     }
   }
 
   &:focus-visible {
-    outline: 2px solid var(--editor-focus);
+    outline: 2px solid var(--ui-color-border-accent);
     outline-offset: -2px;
   }
 }
