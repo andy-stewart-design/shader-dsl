@@ -9,7 +9,7 @@
   color: var(--ui-color-foreground-primary);
 }
 
-.button {
+.header .button {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -26,7 +26,7 @@
   white-space: nowrap;
   cursor: pointer;
 
-  &:hover {
+  &:not(:disabled):hover {
     background: color-mix(
       in srgb,
       var(--ui-color-foreground-primary) 7%,
@@ -35,9 +35,15 @@
   }
 
   &:focus-visible {
-    outline: 2px solid var(--editor-focus);
+    outline: 2px solid var(--ui-color-border-strong);
     outline-offset: 2px;
   }
+}
+
+.header .themeToggle {
+  --core-button-block-size: calc(var(--preview-header-block-size) - 1px);
+  padding-inline: 0;
+  border-radius: 0;
 }
 
 .playbackText {

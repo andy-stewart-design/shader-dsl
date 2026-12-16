@@ -16,7 +16,7 @@
     "check-doc-signatures": "node --experimental-strip-types scripts/generate-documentation.ts --check",
     "prebuild": "pnpm generate-doc-signatures",
     "build": "vite build",
-    "test": "node --test --experimental-strip-types 'src/**/*.test.ts'",
+    "test": "node --test --experimental-strip-types 'src/**/*.test.ts' && vitest run --config ../../vitest.config.ts --root . src/components/preview-pane/preview-header",
     "preview": "vite preview",
     "lint": "eslint .",
     "check": "pnpm check-doc-signatures && tsc --noEmit"
@@ -39,7 +39,7 @@
     "@tanstack/react-router-devtools": "1.167.2",
     "@tanstack/react-start": "1.169.4",
     "app-mcp": "workspace:*",
-    "design-ui": "workspace:*",
+    "design-ui": "workspace:designer-ui@*",
     "nitro": "3.0.260610-beta",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",

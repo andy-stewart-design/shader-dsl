@@ -17,7 +17,6 @@
   --color-syntax-blue: light-dark(#04a5e5, #9fd9ff);
   --color-syntax-purple: light-dark(#7287fd, #c3b9ff);
 
-  color-scheme: light dark;
   background-color: var(--ui-color-background);
   color: var(--ui-color-foreground-primary);
 }
@@ -36,7 +35,7 @@
   --editor-focus-outline: none;
   --editor-cursor: var(--ui-color-foreground-primary);
   --editor-border: var(--ui-color-border-subtle);
-  --editor-selection: #252525;
+  --editor-selection: light-dark(#d9e7ff, #252525);
   --editor-selection-inactive: var(--ui-color-foreground-quaternary);
   --editor-gutter-background: var(--editor-background);
   --editor-gutter-foreground: var(--ui-color-foreground-quaternary);
@@ -48,8 +47,9 @@
   --editor-search-match-selected: #f5ffa852;
   --editor-search-border: #f5ffa8;
   --editor-selection-match: #87c38a26;
-  --editor-panel-background: #161719;
-  --editor-control-background: #161719;
+  --editor-panel-background: light-dark(#f7f7f7, #161719);
+  --editor-control-background: light-dark(#ffffff, #161719);
+  --editor-control-border: light-dark(#858585, var(--editor-border));
   --editor-control-hover: #85befd26;
   --editor-control-radius: 0.125rem;
   --editor-keyword: var(--ui-color-foreground-quaternary);

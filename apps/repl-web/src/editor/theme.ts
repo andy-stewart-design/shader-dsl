@@ -83,13 +83,17 @@ export const editorTheme = EditorView.theme(
     ".cm-textfield, .cm-button": {
       background: "var(--editor-control-background)",
       color: "var(--editor-foreground)",
-      border: "1px solid var(--editor-border)",
+      border: "1px solid var(--editor-control-border)",
       borderRadius: "var(--editor-control-radius)",
     },
+    ".cm-panel.cm-search .cm-textfield::placeholder": {
+      color: "var(--ui-color-foreground-secondary)",
+      opacity: "1",
+    },
     ".cm-button:hover": { background: "var(--editor-control-hover)" },
-    ".cm-panel.cm-search input": { accentColor: "var(--editor-focus)" },
+    ".cm-panel.cm-search input": { accentColor: "var(--editor-foreground)" },
     ".cm-panel.cm-search :focus-visible": {
-      outline: "2px solid var(--editor-focus)",
+      outline: "2px solid var(--editor-foreground)",
       outlineOffset: "1px",
     },
   },

@@ -6,6 +6,7 @@ import {
 import { useAgentConnectionState } from "#/stores/agent";
 import { usePlaying, usePreviewActions } from "../../../stores/preview";
 import s from "./style.module.css";
+import { ThemeToggle } from "./theme-toggle";
 
 export default function PreviewHeader() {
   const dialogRef = useRef<AgentConnectionHandle>(null);
@@ -47,6 +48,7 @@ export default function PreviewHeader() {
         />
         Agent
       </button>
+      <ThemeToggle className={`${s.button} ${s.themeToggle}`} />
       <AgentConnectionDialog ref={dialogRef} />
     </div>
   );

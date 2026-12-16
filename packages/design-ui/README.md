@@ -1,6 +1,6 @@
-# design-ui
+# designer-ui
 
-`design-ui` ships its TypeScript source. Its root entry point exports `Button`,
+`designer-ui` ships its TypeScript source. Its root entry point exports `Button`,
 `Select`, `AgentConnectionDialog`, and their public types. The host supplies
 `state`, `enabled`, `connect`, and `disconnect` and opens the dialog through its
 React 19 ref.
@@ -30,7 +30,7 @@ The popup is portaled to `body`, so apply shared theme tokens at document level.
 To opt in to the shared global styles, start your app stylesheet with:
 
 ```css
-@import "design-ui/main.css";
+@import "designer-ui/main.css";
 ```
 
 Importing components alone does not load these global styles. The stylesheet
@@ -58,6 +58,10 @@ from this package and inspect the archive. When integrating into an app, test
 its production build with both a `workspace:*` dependency and the packed `.tgz`
 installed in a separate consumer, so the workspace link can't hide missing files.
 
+In this repository, `repl-web` and `ui-playground` use `design-ui` as a local
+workspace alias (`workspace:designer-ui@*`) for the published `designer-ui`
+package. Use `designer-ui` in public imports, as shown above.
+
 ## Theme state
 
 Mount one `ThemeProvider` per document. `useTheme` exposes `currentTheme`,
@@ -75,7 +79,8 @@ normally uses `type="button"` and skips toggling if your `onClick` calls
 `preventDefault()`. Add your own visible text or `aria-label`; neither component
 supplies a label. The optional `ThemeIcon` is decorative and shows the theme the
 button will switch to. It reserves space without showing a symbol while the
-initial theme is unknown.
+initial theme is unknown. Apps can compose these primitives into their own
+controls:
 
 ```tsx
 import { ThemeButton, ThemeIcon, ThemeProvider, useTheme } from "designer-ui";
@@ -85,7 +90,7 @@ function ThemeControl() {
   const label = nextTheme ? `Switch to ${nextTheme} theme` : "Toggle theme";
 
   return (
-    <ThemeButton iconOnly aria-label={label}>
+    <ThemeButton iconOnly aria-label={label} title={label}>
       <ThemeIcon size={16} />
     </ThemeButton>
   );
@@ -99,3 +104,9 @@ export function App() {
   );
 }
 ```
+
+To apply a saved override before first paint in an SSR app, render
+`themeBootstrapScript` as the contents of a classic inline script early in the
+document head. For React document hydration, use `suppressHydrationWarning` on
+`<html>` only: the script intentionally adds `data-scheme` there before React
+takes over.
