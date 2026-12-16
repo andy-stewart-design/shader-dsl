@@ -13,8 +13,10 @@ const ThemeContext = createContext<{
 } | null>(null);
 const getServerSnapshot = () => null;
 
+export type ThemeProviderProps = { children: ReactNode };
+
 /** Mount one provider per document to manage its root color scheme. */
-export function ThemeProvider({ children }: { children: ReactNode }) {
+export function ThemeProvider({ children }: ThemeProviderProps) {
   const [store] = useState(() => createThemeStore());
   // One subscription owns the document attribute and media query listener.
   const currentTheme = useSyncExternalStore(

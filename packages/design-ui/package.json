@@ -10,7 +10,8 @@
     "src"
   ],
   "scripts": {
-    "check": "tsc --noEmit"
+    "check": "tsc --noEmit",
+    "test": "vitest run --config ../../vitest.config.ts --root ."
   },
   "devDependencies": {
     "@repo/typescript-config": "workspace:*",

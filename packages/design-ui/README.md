@@ -52,7 +52,7 @@ the components can inherit them:
 - Status: `--color-syntax-green`, `--color-syntax-orange`
 - Button: `--editor-border`, `--editor-focus`, `--editor-comment`
 
-Run `pnpm --filter design-ui check` from the workspace root to type-check the
+Run `pnpm --filter designer-ui check` from the workspace root to type-check the
 source. To verify distribution, run `pnpm pack --pack-destination <temp-dir>`
 from this package and inspect the archive. When integrating into an app, test
 its production build with both a `workspace:*` dependency and the packed `.tgz`
@@ -67,4 +67,35 @@ client subscription starts. After that, both values are `light` or `dark`.
 The provider uses the existing global stylesheet: it sets `data-scheme` on
 `<html>` only for an explicit override. Otherwise CSS follows the OS preference.
 The storage key and accepted theme values live in `src/theme/theme-store.ts`.
-The provider and hook are not yet exported from the package root.
+`ThemeProvider`, `useTheme`, `ThemeButton`, `ThemeIcon`, and their public types
+are exported from the package root.
+
+`ThemeButton` uses the shared `Button` styles and native button props. It
+normally uses `type="button"` and skips toggling if your `onClick` calls
+`preventDefault()`. Add your own visible text or `aria-label`; neither component
+supplies a label. The optional `ThemeIcon` is decorative and shows the theme the
+button will switch to. It reserves space without showing a symbol while the
+initial theme is unknown.
+
+```tsx
+import { ThemeButton, ThemeIcon, ThemeProvider, useTheme } from "designer-ui";
+
+function ThemeControl() {
+  const { nextTheme } = useTheme();
+  const label = nextTheme ? `Switch to ${nextTheme} theme` : "Toggle theme";
+
+  return (
+    <ThemeButton iconOnly aria-label={label}>
+      <ThemeIcon size={16} />
+    </ThemeButton>
+  );
+}
+
+export function App() {
+  return (
+    <ThemeProvider>
+      <ThemeControl />
+    </ThemeProvider>
+  );
+}
+```

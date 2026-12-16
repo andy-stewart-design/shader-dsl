@@ -10,3 +10,7 @@ export {
   type SelectOption,
   type SelectProps,
 } from "./components/core/select";
+export { ThemeProvider, useTheme, type ThemeProviderProps } from "./theme";
+export { ThemeButton, type ThemeButtonProps } from "./theme/theme-button";
+export { ThemeIcon, type ThemeIconProps } from "./theme/theme-icon";
+export type { Theme } from "./theme/theme-store";
