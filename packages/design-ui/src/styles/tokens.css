@@ -12,7 +12,7 @@
   --ui-color-surface-foreground-primary: light-dark(#07090a, #ededed);
   --ui-color-surface-foreground-secondary: light-dark(#666, #8b8b8b);
   --ui-color-surface-foreground-tertiary: light-dark(#8b8b8b, #7a7a7a);
-  --ui-color-surface-foreground-quaternary: light-dark(#999, #666);
+  --ui-color-surface-foreground-quaternary: light-dark(#ababab, #555);
   --ui-color-surface-foreground-accent: light-dark(#07090a, #ededed);
   --ui-color-surface-border-subtle: color-mix(
     in srgb,

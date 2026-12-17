@@ -15,7 +15,7 @@
   border-radius: var(--editor-control-radius);
 
   &:has(.colorPicker:focus-visible) {
-    outline: 2px solid var(--editor-focus);
+    outline: 2px solid var(--ui-color-foreground-accent);
     outline-offset: 1px;
   }
 
@@ -30,7 +30,7 @@
     cursor: pointer;
 
     &:focus-visible {
-      outline: 2px solid var(--editor-focus);
+      outline: 2px solid var(--ui-color-foreground-accent);
       outline-offset: 1px;
     }
   }
@@ -62,7 +62,7 @@
     }
 
     &:focus-visible {
-      outline: 2px solid var(--editor-focus);
+      outline: 2px solid var(--ui-color-foreground-accent);
       outline-offset: 1px;
     }
   }

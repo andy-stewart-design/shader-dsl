@@ -14,27 +14,16 @@
   padding: 0.5rem 0.625rem;
   border: 1px solid var(--ui-color-border-subtle);
   border-radius: 0.25rem;
-  background: var(--color-surface-background-secondary);
+  background: color-mix(
+    in srgb,
+    var(--ui-color-foreground-primary) 3%,
+    transparent 97%
+  );
   font-size: 0.875rem;
-  color: var(--color-surface-foreground-primary);
-}
+  color: var(--ui-color-foreground-primary);
 
-.action {
-  justify-self: start;
-  padding: 0.35rem 0.6rem;
-  border: 1px solid var(--ui-color-border-subtle);
-  border-radius: 0.25rem;
-  background: var(--color-surface-background-secondary);
-  color: inherit;
-  cursor: pointer;
-  font-size: 0.75rem;
-
-  &:hover:not(:disabled) {
-    background: var(--editor-control-hover);
-  }
-
-  &:disabled {
-    color: var(--color-surface-foreground-disabled);
-    cursor: default;
+  &:focus-visible {
+    outline: 2px solid var(--ui-color-foreground-accent);
+    outline-offset: 1px;
   }
 }

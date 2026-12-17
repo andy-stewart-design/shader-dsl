@@ -93,25 +93,7 @@
 }
 
 .remove {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  block-size: 2rem;
-  inline-size: 2rem;
-  border: 1px solid var(--editor-border);
-  border-radius: var(--editor-control-radius);
-  background: var(--editor-control-background);
-  color: var(--editor-foreground);
-
-  &:hover {
-    background: var(--editor-control-hover);
-    color: var(--editor-foreground);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--editor-focus);
-    outline-offset: 1px;
-  }
+  --core-button-block-size: 2rem;
 }
 
 .srOnly {

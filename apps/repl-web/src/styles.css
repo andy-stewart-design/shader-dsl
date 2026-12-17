@@ -52,7 +52,7 @@
   --editor-control-border: light-dark(#858585, var(--editor-border));
   --editor-control-hover: #85befd26;
   --editor-control-radius: 0.125rem;
-  --editor-keyword: var(--ui-color-foreground-quaternary);
+  --editor-keyword: var(--ui-color-foreground-tertiary);
   --editor-property: var(--ui-color-foreground-primary);
   --editor-function: var(--color-syntax-blue);
   --editor-type: var(--color-syntax-teal);

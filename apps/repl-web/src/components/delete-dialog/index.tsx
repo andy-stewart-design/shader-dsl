@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { Dialog } from "#/components/core/dialog";
+import Button from "#/components/core/button";
 import type { useSketchLibrary } from "#/hooks/use-sketch-library.ts";
 import s from "./style.module.css";
 
@@ -52,22 +53,20 @@ export default function DeleteDialog({ library }: Props) {
         <p>This cannot be undone.</p>
       </Dialog.Content>
       <Dialog.Footer>
-        <button
-          type="button"
+        <Button
+          variant="tertiary"
+          disabled={!active || library.saving}
+          onClick={requestClose}
+        >
+          Cancel
+        </Button>
+        <Button
           className={s.action}
           disabled={!active || library.saving || !library.selected}
           onClick={confirm}
         >
           Delete
-        </button>
-        <button
-          type="button"
-          className={s.action}
-          disabled={!active || library.saving}
-          onClick={requestClose}
-        >
-          Cancel
-        </button>
+        </Button>
       </Dialog.Footer>
     </Dialog.Root>
   );

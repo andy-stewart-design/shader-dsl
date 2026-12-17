@@ -53,7 +53,11 @@
 
 .indicator {
   display: inline-flex;
-  background: #555;
+  background: color-mix(
+    in srgb,
+    var(--ui-color-foreground-primary) 30%,
+    transparent
+  );
   block-size: 0.5rem;
   inline-size: 0.5rem;
   border-radius: 100vmax;

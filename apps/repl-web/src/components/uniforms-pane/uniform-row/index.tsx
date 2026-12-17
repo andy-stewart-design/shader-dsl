@@ -12,6 +12,7 @@ import FloatFields from "../float-fields";
 import TypeSelect from "../type-select";
 import type { Uniform, UniformType } from "../../../shared/uniforms";
 import s from "./style.module.css";
+import { Button } from "design-ui";
 
 interface UniformRowProps {
   uniform: Uniform;
@@ -136,23 +137,22 @@ export default function UniformRow({
         <div className={s.typeFields}>{typeFields}</div>
 
         <div className={s.removeContainer}>
-          <button
+          <Button
+            iconOnly
             className={s.remove}
-            type="button"
+            // type="button"
             aria-label={`Remove uniform ${uniform.name || "unnamed"}`}
             onClick={onRemove}
           >
-            <span aria-hidden="true">
-              <svg viewBox="0 0 16 16" width={16} height={16} fill="none">
-                <path
-                  d="M4 4 L 12 12 M 12 4 L 4 12"
-                  stroke="currentColor"
-                  strokeWidth={1.5}
-                />
-              </svg>
-            </span>
+            <svg viewBox="0 0 16 16" width={16} height={16} fill="none">
+              <path
+                d="M4 4 L 12 12 M 12 4 L 4 12"
+                stroke="currentColor"
+                strokeWidth={1.5}
+              />
+            </svg>
             <span className={s.srOnly}>Remove</span>
-          </button>
+          </Button>
         </div>
       </div>
     </div>

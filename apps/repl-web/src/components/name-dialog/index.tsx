@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState, type SyntheticEvent } from "react";
 import { Dialog } from "#/components/core/dialog";
 import type { useSketchLibrary } from "#/hooks/use-sketch-library.ts";
 import s from "./style.module.css";
+import { Button } from "design-ui";
 
 type Props = { library: ReturnType<typeof useSketchLibrary> };
 type NameView = "save" | "duplicate" | "rename";
@@ -93,13 +94,12 @@ export default function SaveDialog({ library }: Props) {
           </label>
         </Dialog.Content>
         <Dialog.Footer>
-          <button
-            className={s.action}
+          <Button
             type="submit"
             disabled={library.saving || !session.name.trim() || !activeView}
           >
             {library.saving ? "Saving…" : displayedLabels.action}
-          </button>
+          </Button>
         </Dialog.Footer>
       </form>
     </Dialog.Root>
