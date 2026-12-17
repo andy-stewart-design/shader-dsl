@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import { ThemeButton, ThemeIcon } from "design-ui";
 import {
   AgentConnectionDialog,
   type AgentConnectionHandle,
@@ -6,7 +7,6 @@ import {
 import { useAgentConnectionState } from "#/stores/agent";
 import { usePlaying, usePreviewActions } from "../../../stores/preview";
 import s from "./style.module.css";
-import { ThemeToggle } from "./theme-toggle";
 
 export default function PreviewHeader() {
   const dialogRef = useRef<AgentConnectionHandle>(null);
@@ -48,7 +48,15 @@ export default function PreviewHeader() {
         />
         Agent
       </button>
-      <ThemeToggle className={`${s.button} ${s.themeToggle}`} />
+
+      <ThemeButton
+        className={`${s.button} ${s.themeToggle}`}
+        variant="tertiary"
+        iconOnly
+      >
+        <ThemeIcon size={16} />
+      </ThemeButton>
+
       <AgentConnectionDialog ref={dialogRef} />
     </div>
   );
