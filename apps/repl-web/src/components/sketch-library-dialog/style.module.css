@@ -11,25 +11,6 @@
   }
 }
 
-.action {
-  padding: 0.35rem 0.6rem;
-  border: 1px solid var(--ui-color-border-subtle);
-  border-radius: 0.25rem;
-  background: var(--color-surface-background-secondary);
-  color: inherit;
-  cursor: pointer;
-  font-size: 0.75rem;
-
-  &:hover:not(:disabled) {
-    background: var(--editor-control-hover);
-  }
-
-  &:disabled {
-    color: var(--color-surface-foreground-disabled);
-    cursor: default;
-  }
-}
-
 .content {
   display: flex;
   align-items: center;

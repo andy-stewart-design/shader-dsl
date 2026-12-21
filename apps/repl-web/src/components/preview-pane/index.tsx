@@ -71,6 +71,7 @@ export default function Preview({
 
   return (
     <div
+      data-mode="inset"
       className={s.pane}
       data-drawer-mode={mode}
       data-fill-preview={fillPreview}

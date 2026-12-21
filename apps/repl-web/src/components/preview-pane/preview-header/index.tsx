@@ -17,10 +17,9 @@ export default function PreviewHeader() {
   const PlaybackIcon = playing ? IconPause : IconPlay;
 
   return (
-    <div className={s.header} data-mode="elevation">
+    <div className={s.header} data-mode="surface">
       <button
         className={s.button}
-        type="button"
         aria-label={`${label} preview`}
         onClick={() => setPlaying(!playing)}
       >
@@ -37,7 +36,6 @@ export default function PreviewHeader() {
 
       <button
         className={s.button}
-        type="button"
         aria-label="Agent connection"
         aria-haspopup="dialog"
         onClick={() => dialogRef.current?.showModal()}

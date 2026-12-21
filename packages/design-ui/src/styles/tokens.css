@@ -4,7 +4,7 @@
  * A theme element without an explicit scope acts as a primary surface.
  */
 :root {
-  --ui-color-surface-background: light-dark(#ffffff, #07090a);
+  --ui-color-surface-background: light-dark(#fcfcfc, #0e1012);
   --ui-color-surface-background-inverted: light-dark(#07090a, #ececea);
   --ui-color-surface-background-accent: light-dark(#07090a, #ececea);
   --ui-color-surface-on-background-accent: light-dark(#ececea, #07090a);
@@ -27,7 +27,9 @@
   --ui-color-surface-border-strong: var(--ui-color-surface-foreground-primary);
   --ui-color-surface-border-accent: var(--ui-color-surface-foreground-primary);
 
-  --ui-color-elevation-background: light-dark(#f7f7f7, #0e1012);
+  --ui-color-elevation-background: light-dark(#f5f5f5, #111315);
+
+  --ui-color-inset-background: light-dark(#f3f5f8, #07090a);
 
   --ui-color-overlay-background: light-dark(#ffffff, #141719);
 
@@ -97,6 +99,10 @@
 
 :where([data-mode="elevation"]) {
   --ui-color-background: var(--ui-color-elevation-background);
+}
+
+:where([data-mode="inset"]) {
+  --ui-color-background: var(--ui-color-inset-background);
 }
 
 :where([data-mode="overlay"]) {

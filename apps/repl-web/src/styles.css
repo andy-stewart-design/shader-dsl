@@ -6,11 +6,6 @@
 
 /* Core Design Tokens */
 :root {
-  --color-surface-background-secondary: #0c0c0c;
-  --color-surface-foreground-primary: #ededed;
-  --color-surface-foreground-secondary: #a1a1a1;
-  --color-surface-foreground-disabled: #454545;
-
   --color-syntax-orange: light-dark(#fe640b, #ffd5c4);
   --color-syntax-green: light-dark(#40a02b, #baefb0);
   --color-syntax-teal: light-dark(#179299, #a2f0e0);
@@ -35,8 +30,16 @@
   --editor-focus-outline: none;
   --editor-cursor: var(--ui-color-foreground-primary);
   --editor-border: var(--ui-color-border-subtle);
-  --editor-selection: light-dark(#d9e7ff, #252525);
-  --editor-selection-inactive: var(--ui-color-foreground-quaternary);
+  --editor-selection: color-mix(
+    in srgb,
+    var(--ui-color-foreground-accent) 60%,
+    transparent
+  );
+  --editor-selection-inactive: color-mix(
+    in srgb,
+    var(--ui-color-foreground-accent) 20%,
+    transparent
+  );
   --editor-gutter-background: var(--editor-background);
   --editor-gutter-foreground: var(--ui-color-foreground-quaternary);
   --editor-gutter-border: none;

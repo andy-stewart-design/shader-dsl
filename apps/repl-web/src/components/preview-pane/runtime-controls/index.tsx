@@ -36,7 +36,7 @@ export default function RuntimeControls({
   return (
     <div
       className={s.controls}
-      data-mode="elevation"
+      data-mode="surface"
       aria-label="Runtime uniform controls"
     >
       <div>

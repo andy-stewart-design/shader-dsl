@@ -6,7 +6,8 @@
   display: grid;
   gap: 0.375rem;
   font-size: 0.75rem;
-  color: var(--color-surface-foreground-secondary);
+  font-weight: 500;
+  color: var(--ui-color-foreground-secondary);
 }
 
 .input {
