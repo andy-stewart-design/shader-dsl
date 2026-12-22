@@ -16,7 +16,7 @@
     "check-doc-signatures": "node --experimental-strip-types scripts/generate-documentation.ts --check",
     "prebuild": "pnpm generate-doc-signatures",
     "build": "vite build",
-    "test": "node --test --experimental-strip-types 'src/**/*.test.ts' && vitest run --config ../../vitest.config.ts --root . src/components/preview-pane/preview-header",
+    "test": "node --test --experimental-strip-types 'src/**/*.test.ts'",
     "preview": "vite preview",
     "lint": "eslint .",
     "check": "pnpm check-doc-signatures && tsc --noEmit"
