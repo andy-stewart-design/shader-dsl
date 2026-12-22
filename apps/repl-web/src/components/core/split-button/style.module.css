@@ -63,4 +63,9 @@
   border-radius: var(--repl-control-radius);
   cursor: pointer;
   outline: none;
+
+  &[data-highlighted]:not([data-disabled]) {
+    background: var(--ui-color-background-inverted);
+    color: var(--ui-color-on-background-inverted);
+  }
 }
