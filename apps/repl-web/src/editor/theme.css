@@ -1,0 +1,42 @@
+/* CodeMirror defaults. Selection overrides can be set on an editor or its ancestors. */
+.cm-editor {
+  --editor-background: transparent;
+  --editor-foreground: var(--ui-color-foreground-primary);
+  --editor-font-family:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    monospace;
+  --editor-font-size: 14px;
+  --editor-line-height: 1.6;
+  --editor-padding: 8px;
+  --editor-focus-outline: none;
+  --editor-cursor: var(--ui-color-foreground-primary);
+  --editor-border: var(--ui-color-border-subtle);
+  --editor-selection-default-background: light-dark(#bfceff, #002a3b);
+  --editor-gutter-background: var(--editor-background);
+  --editor-gutter-foreground: var(--ui-color-foreground-quaternary);
+  --editor-gutter-border: none;
+  --editor-gutter-active-line-background: var(--editor-active-line);
+  --editor-active-line: rgb(255 255 255 / 0.03);
+  --editor-bracket-match: #87c38a26;
+  --editor-search-match: #f5ffa826;
+  --editor-search-match-selected: #f5ffa852;
+  --editor-search-border: #f5ffa8;
+  --editor-selection-match: #87c38a26;
+  --editor-panel-background: light-dark(#f7f7f7, #161719);
+  --editor-control-background: light-dark(#ffffff, #161719);
+  --editor-control-border: light-dark(#858585, var(--editor-border));
+  --editor-control-hover: #85befd26;
+  --editor-control-radius: 0.125rem;
+  --editor-keyword: var(--ui-color-foreground-tertiary);
+  --editor-property: var(--ui-color-foreground-primary);
+  --editor-function: light-dark(#325cc0, #7db5ff);
+  --editor-type: light-dark(#0083b2, #82d2ce);
+  --editor-string: light-dark(#f05050, #ffd5c4);
+  --editor-literal: light-dark(#448c27, #82d2ce);
+  --editor-escape: #f5ffa8;
+  --editor-operator: light-dark(#ad64be, #cc99ff);
+  --editor-punctuation: var(--ui-color-foreground-tertiary);
+  --editor-comment: var(--ui-color-foreground-quaternary);
+  --editor-meta: #b9b6fc;
+  --editor-invalid: var(--ui-color-foreground-tertiary);
+}

@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef } from "react";
 import { Dialog } from "#/components/core/dialog";
 import type { useSketchLibrary } from "#/hooks/use-sketch-library.ts";
 import s from "./style.module.css";
+import Button from "../core/button";
 
 type Props = { library: ReturnType<typeof useSketchLibrary> };
 
@@ -36,31 +37,25 @@ export default function GuardDialog({ library }: Props) {
       <Dialog.Content>
         <p>Save changes before switching sketches?</p>
       </Dialog.Content>
-      <Dialog.Footer>
-        <button
-          type="button"
-          className={s.action}
-          disabled={!active || library.saving}
-          onClick={library.save}
-        >
-          Save
-        </button>
-        <button
-          type="button"
-          className={s.action}
-          disabled={!active || library.saving}
-          onClick={library.discard}
-        >
-          Discard
-        </button>
-        <button
-          type="button"
-          className={s.action}
-          disabled={!active || library.saving}
-          onClick={requestClose}
-        >
+      <Dialog.Footer className={s.footer}>
+        <Button disabled={!active || library.saving} onClick={requestClose}>
           Cancel
-        </button>
+        </Button>
+        <div className={s.colEnd}>
+          <Button
+            disabled={!active || library.saving}
+            onClick={library.discard}
+          >
+            Discard
+          </Button>
+          <Button
+            variant="primary"
+            disabled={!active || library.saving}
+            onClick={library.save}
+          >
+            Save
+          </Button>
+        </div>
       </Dialog.Footer>
     </Dialog.Root>
   );

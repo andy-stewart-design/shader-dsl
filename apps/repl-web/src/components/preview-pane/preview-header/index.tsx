@@ -1,5 +1,7 @@
 import { useRef } from "react";
-import AgentConnectionDialog, {
+import { ThemeButton, ThemeIcon } from "design-ui";
+import {
+  AgentConnectionDialog,
   type AgentConnectionHandle,
 } from "#/components/agent-connection-dialog";
 import { useAgentConnectionState } from "#/stores/agent";
@@ -15,10 +17,9 @@ export default function PreviewHeader() {
   const PlaybackIcon = playing ? IconPause : IconPlay;
 
   return (
-    <div className={s.header}>
+    <div className={s.header} data-mode="surface">
       <button
         className={s.button}
-        type="button"
         aria-label={`${label} preview`}
         onClick={() => setPlaying(!playing)}
       >
@@ -35,7 +36,6 @@ export default function PreviewHeader() {
 
       <button
         className={s.button}
-        type="button"
         aria-label="Agent connection"
         aria-haspopup="dialog"
         onClick={() => dialogRef.current?.showModal()}
@@ -46,6 +46,15 @@ export default function PreviewHeader() {
         />
         Agent
       </button>
+
+      <ThemeButton
+        className={`${s.button} ${s.themeToggle}`}
+        variant="tertiary"
+        iconOnly
+      >
+        <ThemeIcon size={16} />
+      </ThemeButton>
+
       <AgentConnectionDialog ref={dialogRef} />
     </div>
   );

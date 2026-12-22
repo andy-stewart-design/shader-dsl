@@ -3,6 +3,7 @@ import { createUniform } from "./helpers";
 import UniformRow from "./uniform-row";
 import type { Uniform } from "../../shared/uniforms";
 import s from "./style.module.css";
+import Button from "../core/button";
 
 interface UniformsPaneProps {
   uniforms: Uniform[];
@@ -92,10 +93,10 @@ export default function UniformsPane({
         </div>
       )}
       <div className={s.actions}>
-        <button className={s.newButton} type="button" onClick={addUniform}>
+        <Button onClick={addUniform}>
           <span aria-hidden="true">+</span>
           New uniform
-        </button>
+        </Button>
       </div>
     </div>
   );

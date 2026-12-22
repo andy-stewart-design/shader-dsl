@@ -1,18 +1,27 @@
 import { useEffect, useState } from "react";
-import type { BridgeConnectionState } from "app-mcp/browser";
+import type { AgentConnectionState } from "../index.tsx";
 import s from "./style.module.css";
 
 export default function ConnectionDetails({
   state,
+  updateElapsedTime,
 }: {
-  state: Extract<BridgeConnectionState, { status: "connected" }>;
+  state: Extract<AgentConnectionState, { status: "connected" }>;
+  updateElapsedTime: boolean;
 }) {
   const [now, setNow] = useState(() => Date.now());
 
   useEffect(() => {
-    const timer = setInterval(() => setNow(Date.now()), 60_000);
+    if (!updateElapsedTime) return;
+
+    function refresh() {
+      setNow(Date.now());
+    }
+
+    refresh();
+    const timer = setInterval(refresh, 60_000);
     return () => clearInterval(timer);
-  }, []);
+  }, [updateElapsedTime]);
 
   return (
     <dl className={s.details} aria-label="Connection details">

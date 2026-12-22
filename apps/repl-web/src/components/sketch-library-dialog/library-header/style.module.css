@@ -4,7 +4,7 @@
   justify-content: space-between;
   gap: 1rem;
   padding: 0.5rem 1rem;
-  border-block-end: 1px solid var(--color-surface-border-subtle);
+  border-block-end: 1px solid var(--ui-color-border-subtle);
   user-select: none;
 
   strong {
@@ -30,16 +30,16 @@
   border: none;
   border-radius: 0.25rem;
   background: none;
-  color: var(--color-surface-foreground-secondary);
+  color: var(--ui-color-foreground-secondary);
   font-size: 0.75rem;
   /*font-weight: 500;*/
 
   &:hover:not(:disabled) {
-    color: var(--color-surface-foreground-primary);
+    color: var(--ui-color-foreground-primary);
   }
 
   &:disabled {
-    color: var(--color-surface-foreground-disabled);
+    color: var(--ui-color-foreground-quaternary);
     cursor: default;
   }
 }

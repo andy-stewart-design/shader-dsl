@@ -2,6 +2,7 @@
   display: grid;
   gap: 0.5rem;
   margin: 0;
+  font-size: 0.8125rem;
 }
 
 .detail {
@@ -11,7 +12,7 @@
 }
 
 .detail dt {
-  color: var(--color-surface-foreground-secondary);
+  color: var(--ui-color-foreground-secondary);
 }
 
 .detail dd {

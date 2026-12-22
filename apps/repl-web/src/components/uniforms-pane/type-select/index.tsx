@@ -50,7 +50,7 @@ export default function TypeSelect({
         </Select.Trigger>
         <Select.Portal>
           <Select.Positioner className={s.typePositioner} sideOffset={4}>
-            <Select.Popup className={s.typePopup}>
+            <Select.Popup className={s.typePopup} data-mode="overlay">
               <Select.List>
                 {TYPE_OPTIONS.map((option) => (
                   <Select.Item

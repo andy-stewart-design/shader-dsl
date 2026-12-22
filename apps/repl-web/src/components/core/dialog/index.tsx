@@ -59,6 +59,7 @@ function Root({
       className={cn(s.dialog, className)}
       data-type={type}
       data-align={align}
+      data-mode="overlay"
     />
   );
 }

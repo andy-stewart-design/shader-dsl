@@ -31,7 +31,7 @@ export default function Editor({
   const { setUniforms } = useDraftActions();
 
   return (
-    <Tabs.Root className={s.pane} defaultValue="main">
+    <Tabs.Root className={s.pane} defaultValue="main" data-mode="surface">
       <EditorHeader
         onApply={onApply}
         onSave={onSave}

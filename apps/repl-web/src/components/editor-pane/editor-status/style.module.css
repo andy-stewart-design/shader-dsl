@@ -11,8 +11,7 @@
   max-height: 50%;
   padding: 0.5rem 0.75rem;
   overflow: hidden;
-  background: color-mix(in srgb, var(--editor-background) 92%, transparent);
-  color: var(--editor-foreground);
+  color: var(--ui-color-foreground-primary);
   pointer-events: none;
 }
 
@@ -22,10 +21,10 @@
   margin: 0;
   padding: 0.625rem 0.75rem;
   overflow: auto;
-  border: 1px solid var(--editor-invalid);
-  background: var(--editor-control-background);
-  color: #ffb8f8;
-  font-family: var(--editor-font-family);
+  border: 1px solid var(--ui-color-border);
+  background: var(--ui-color-background);
+  color: var(--ui-color-foreground-primary);
+  font-family: var(--repl-font-monospace);
   font-size: 0.75rem;
   line-height: 1.4;
   pointer-events: auto;

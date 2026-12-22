@@ -2,13 +2,12 @@ import { HighlightStyle } from "@codemirror/language";
 import { EditorView } from "@codemirror/view";
 import { tags } from "@lezer/highlight";
 
-// Keep design values in CSS so ancestor overrides update existing editors.
+// Defaults are scoped in theme.css; selection overrides can also inherit.
 export const editorTheme = EditorView.theme(
   {
     "&": {
       height: "100%",
       minHeight: "0",
-      colorScheme: "dark",
       backgroundColor: "var(--editor-background)",
       color: "var(--editor-foreground)",
       fontSize: "var(--editor-font-size)",
@@ -32,14 +31,20 @@ export const editorTheme = EditorView.theme(
       borderLeftColor: "var(--editor-cursor)",
     },
     ".cm-selectionBackground": {
-      backgroundColor: "var(--editor-selection-inactive)",
+      backgroundColor:
+        "var(--editor-selection-background-inactive, var(--editor-selection-default-background))",
     },
     "&.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground":
       {
-        backgroundColor: "var(--editor-selection)",
+        backgroundColor:
+          "var(--editor-selection-background, var(--editor-selection-default-background))",
       },
     "&.cm-focused .cm-selectionBackground, .cm-content ::selection": {
-      backgroundColor: "var(--editor-selection)",
+      backgroundColor:
+        "var(--editor-selection-background, var(--editor-selection-default-background))",
+    },
+    ".cm-content::selection, .cm-content ::selection": {
+      color: "var(--editor-selection-foreground, var(--editor-foreground))",
     },
     ".cm-gutters": {
       backgroundColor: "var(--editor-gutter-background)",
@@ -83,13 +88,17 @@ export const editorTheme = EditorView.theme(
     ".cm-textfield, .cm-button": {
       background: "var(--editor-control-background)",
       color: "var(--editor-foreground)",
-      border: "1px solid var(--editor-border)",
+      border: "1px solid var(--editor-control-border)",
       borderRadius: "var(--editor-control-radius)",
     },
+    ".cm-panel.cm-search .cm-textfield::placeholder": {
+      color: "var(--ui-color-foreground-secondary)",
+      opacity: "1",
+    },
     ".cm-button:hover": { background: "var(--editor-control-hover)" },
-    ".cm-panel.cm-search input": { accentColor: "var(--editor-focus)" },
+    ".cm-panel.cm-search input": { accentColor: "var(--editor-foreground)" },
     ".cm-panel.cm-search :focus-visible": {
-      outline: "2px solid var(--editor-focus)",
+      outline: "2px solid var(--editor-foreground)",
       outlineOffset: "1px",
     },
   },

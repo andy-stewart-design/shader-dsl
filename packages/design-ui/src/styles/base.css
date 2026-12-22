@@ -1,0 +1,22 @@
+:where(html) {
+  background: var(--ui-color-background);
+  color: var(--ui-color-foreground-primary);
+
+  &::selection {
+    background: var(--ui-color-background-inverted);
+    color: var(--ui-color-background);
+  }
+
+  :where(dialog):where(:focus, :focus-visible) {
+    outline: none;
+  }
+
+  :where(a, button):where(:focus) {
+    outline: none;
+  }
+
+  :where(a, button):where(:focus-visible) {
+    outline: 1.5px solid var(--ui-color-foreground-primary);
+    outline-offset: 2px;
+  }
+}

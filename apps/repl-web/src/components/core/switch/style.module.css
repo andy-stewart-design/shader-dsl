@@ -8,13 +8,19 @@
   inline-size: 2.5rem;
   block-size: 1.5rem;
   padding-inline: 0.25rem;
-  border: 1px solid;
+  background: color-mix(
+    in srgb,
+    var(--ui-color-foreground-primary) 3%,
+    transparent 97%
+  );
+  border: 1px solid var(--ui-color-border);
   border-radius: 1em;
   color: inherit;
 
   &:checked {
     left: 1em;
     justify-content: flex-end;
+    border-color: var(--ui-color-border-strong);
   }
 
   &::before {

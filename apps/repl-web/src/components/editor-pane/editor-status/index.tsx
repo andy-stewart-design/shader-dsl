@@ -14,12 +14,12 @@ export default function EditorStatus({
   return (
     <div className={s.status}>
       {compileError ? (
-        <pre className={s.error} role="alert">
+        <pre className={s.error} data-mode="alert" role="alert">
           {compileError}
         </pre>
       ) : null}
       {runtimeError ? (
-        <pre className={s.error} role="alert">
+        <pre className={s.error} data-mode="alert" role="alert">
           Preview error: {runtimeError}
         </pre>
       ) : null}

@@ -7,4 +7,5 @@ export const horizonArtifact: CompiledFragmentArtifact;
 export const infiniteArtifact: CompiledFragmentArtifact;
 export const mobyArtifact: CompiledFragmentArtifact;
 export const plasmaArtifact: CompiledFragmentArtifact;
+export const rgbSilkArtifact: CompiledFragmentArtifact;
 export const screamArtifact: CompiledFragmentArtifact;

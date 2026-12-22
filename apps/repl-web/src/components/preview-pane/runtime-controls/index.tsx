@@ -34,7 +34,11 @@ export default function RuntimeControls({
   const { setFillPreview } = usePreviewActions();
 
   return (
-    <div className={s.controls} aria-label="Runtime uniform controls">
+    <div
+      className={s.controls}
+      data-mode="surface"
+      aria-label="Runtime uniform controls"
+    >
       <div>
         <div className={s.row}>
           <div className={s.readout}>
@@ -101,7 +105,6 @@ function FloatUniformInput({
       </div>
       <RangeSlider
         id={id}
-        // className={s.range}
         min={uniform.min}
         max={uniform.max}
         step="any"

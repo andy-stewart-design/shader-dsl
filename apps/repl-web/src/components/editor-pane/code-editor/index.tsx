@@ -9,6 +9,7 @@ import {
   useDraftSource,
   type DraftDocument,
 } from "../../../stores/draft";
+import "../../../editor/theme.css";
 import s from "./style.module.css";
 
 export interface CodeEditorProps {

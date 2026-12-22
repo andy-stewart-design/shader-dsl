@@ -44,7 +44,9 @@ function Popover({
       </Menu.Trigger>
       <Menu.Portal>
         <Menu.Positioner className={s.positioner} sideOffset={4}>
-          <Menu.Popup className={s.popup}>{children}</Menu.Popup>
+          <Menu.Popup className={s.popup} data-mode="overlay">
+            {children}
+          </Menu.Popup>
         </Menu.Positioner>
       </Menu.Portal>
     </Menu.Root>
