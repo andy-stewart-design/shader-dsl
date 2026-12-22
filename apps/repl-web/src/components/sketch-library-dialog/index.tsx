@@ -37,7 +37,7 @@ export default function SketchLibraryDialog({ library }: Props) {
     >
       <LibraryHeader library={library} />
       {library.actionError && (
-        <p className={s.message} role="alert">
+        <p className={s.message} data-mode="alert" role="alert">
           {library.actionError}
         </p>
       )}

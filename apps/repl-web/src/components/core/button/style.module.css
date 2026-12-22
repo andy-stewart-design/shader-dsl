@@ -16,35 +16,22 @@
     color: var(--ui-color-on-background-inverted);
     background: var(--ui-color-background-inverted);
     border: 1px solid var(--ui-color-border-strong);
-
-    /*&:hover {
-      background: var(--color-surface-background-inverse-secondary);
-      border-color: var(--color-surface-background-inverse-secondary);
-    }*/
   }
 
   &[data-variant="secondary"] {
     color: var(--ui-color-foreground-primary);
     background: var(--ui-color-background);
     border: 1px solid var(--ui-color-border);
-
-    /*&:hover {
-      background: var(--color-surface-background-tertiary);
-    }*/
   }
 
   &[data-variant="tertiary"] {
     color: var(--ui-color-foreground-primary);
     background: transparent;
     border: 1px solid transparent;
-
-    /*&:hover {
-      background: var(--color-surface-background-tertiary);
-    }*/
   }
 
   &:focus-visible {
-    outline: 1.5px solid var(--editor-focus);
+    outline: 1.5px solid var(--ui-color-border-accent);
     outline-offset: 1.5px;
   }
 
@@ -55,7 +42,7 @@
 }
 
 .shortcut {
-  color: var(--editor-comment);
+  color: var(--ui-color-foreground-secondary);
   white-space: nowrap;
 
   kbd {

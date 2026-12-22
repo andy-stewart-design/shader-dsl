@@ -1,5 +1,5 @@
 .warning {
-  color: var(--color-syntax-orange);
+  color: var(--ui-color-foreground-accent);
 }
 
 .list {
@@ -53,7 +53,6 @@
   padding: 0.35rem;
   border: 1px solid var(--ui-color-border-subtle);
   border-radius: 0.25rem;
-  background: var(--ui-color-background-secondary);
   color: inherit;
   font-size: 0.75rem;
   border-color: transparent;

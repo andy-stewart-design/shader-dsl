@@ -9,7 +9,7 @@
 
   &:not(:first-of-type) {
     padding-block-start: 1.5rem;
-    border-block-start: 1px dotted var(--editor-border);
+    border-block-start: 1px dotted var(--ui-color-border-subtle);
   }
 
   & > :is(.columnStart, .columnEnd) {
@@ -48,7 +48,7 @@
   gap: 0.3rem;
 
   .label {
-    color: var(--editor-comment);
+    color: var(--ui-color-foreground-secondary);
     font-size: 0.6875rem;
     line-height: 1.2;
   }
@@ -58,19 +58,23 @@
     min-width: 0;
     min-height: 2rem;
     padding: 0.25rem 0.5rem;
-    border: 1px solid var(--editor-border);
-    border-radius: var(--editor-control-radius);
-    background: var(--editor-control-background);
-    color: var(--editor-foreground);
+    border: 1px solid var(--ui-color-border);
+    border-radius: var(--repl-control-radius);
+    background: color-mix(
+      in srgb,
+      var(--ui-color-foreground-primary) 3%,
+      transparent
+    );
+    color: var(--ui-color-foreground-primary);
     font-size: 0.75rem;
     line-height: 1.4;
 
     &[aria-invalid="true"] {
-      border-color: var(--editor-invalid);
+      border-color: var(--ui-color-border-strong);
     }
 
     &:focus-visible {
-      outline: 2px solid var(--editor-focus);
+      outline: 2px solid var(--ui-color-border-accent);
       outline-offset: 1px;
     }
   }

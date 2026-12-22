@@ -43,14 +43,20 @@ custom properties on a host element to theme the components within it. If you
 skip the import, provide your own base styles and set the component tokens where
 the components can inherit them:
 
-- Surfaces: `--color-surface-background-secondary`,
-  `--color-surface-background-tertiary`, `--color-surface-background-inverse-primary`,
-  `--color-surface-background-inverse-secondary`
-- Text: `--color-surface-foreground-primary`, `--color-surface-foreground-secondary`,
-  `--color-surface-foreground-inverse`
-- Borders: `--color-surface-border-subtle`, `--color-surface-border-strong`
-- Status: `--color-syntax-green`, `--color-syntax-orange`
-- Button: `--editor-border`, `--editor-focus`, `--editor-comment`
+- Backgrounds: `--ui-color-background`, `--ui-color-background-accent`,
+  `--ui-color-background-inverted`
+- Text: `--ui-color-foreground-primary`, `--ui-color-foreground-secondary`,
+  `--ui-color-foreground-tertiary`, `--ui-color-foreground-accent`
+- Text on accent and inverted backgrounds: `--ui-color-on-background-accent`,
+  `--ui-color-on-background-inverted`
+- Borders and focus outlines: `--ui-color-border`, `--ui-color-border-subtle`,
+  `--ui-color-border-strong`
+
+The shared stylesheet also maps these roles for `data-mode` scopes. For
+example, `overlay` gives dialogs and popups their own background, and `alert`,
+`information`, and `success` supply status colors. If you supply your own
+styles instead, provide equivalent mode mappings where those components
+need them.
 
 Run `pnpm --filter designer-ui check` from the workspace root to type-check the
 source. To verify distribution, run `pnpm pack --pack-destination <temp-dir>`

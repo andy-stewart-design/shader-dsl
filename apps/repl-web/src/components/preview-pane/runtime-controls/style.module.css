@@ -47,7 +47,7 @@
   output {
     flex: 0 0 auto;
     color: var(--ui-color-foreground-tertiary);
-    font-family: var(--editor-font-family);
+    font-family: var(--repl-font-monospace);
     font-size: 0.6875rem;
   }
 }

@@ -8,7 +8,7 @@
 }
 
 .fieldLabel {
-  color: var(--editor-comment);
+  color: var(--ui-color-foreground-secondary);
   font-size: 0.6875rem;
   line-height: 1.2;
 }
@@ -22,27 +22,35 @@
   min-width: 0;
   min-height: 2rem;
   padding: 0.25rem 0.5rem;
-  border: 1px solid var(--editor-border);
-  border-radius: var(--editor-control-radius);
-  background: var(--editor-control-background);
-  color: var(--editor-foreground);
+  border: 1px solid var(--ui-color-border);
+  border-radius: var(--repl-control-radius);
+  background: color-mix(
+    in srgb,
+    var(--ui-color-foreground-primary) 3%,
+    transparent
+  );
+  color: var(--ui-color-foreground-primary);
   font-size: 0.75rem;
   line-height: 1.4;
   text-align: start;
   cursor: pointer;
 
   &:hover {
-    background: var(--editor-control-hover);
+    background: color-mix(
+      in srgb,
+      var(--ui-color-foreground-primary) 5%,
+      transparent
+    );
   }
 
   &:focus-visible {
-    outline: 2px solid var(--editor-focus);
+    outline: 2px solid var(--ui-color-border-accent);
     outline-offset: 1px;
   }
 }
 
 .selectIcon {
-  color: var(--editor-comment);
+  color: var(--ui-color-foreground-secondary);
   font-size: 0.7rem;
 }
 
@@ -65,11 +73,11 @@
 .typePopup {
   min-width: var(--anchor-width);
   padding: 0.25rem;
-  border: 1px solid var(--editor-border);
-  border-radius: var(--editor-control-radius);
-  background: var(--editor-panel-background);
+  border: 1px solid var(--ui-color-border);
+  border-radius: var(--repl-control-radius);
+  background: var(--ui-color-background);
   box-shadow: 0 0.5rem 1.5rem #0008;
-  color: var(--editor-foreground);
+  color: var(--ui-color-foreground-primary);
   font-size: 0.75rem;
 }
 
@@ -80,15 +88,19 @@
   gap: 1rem;
   min-height: 2rem;
   padding: 0.25rem 0.5rem;
-  border-radius: var(--editor-control-radius);
+  border-radius: var(--repl-control-radius);
   cursor: pointer;
   outline: none;
 
   &[data-highlighted] {
-    background: var(--editor-control-hover);
+    background: color-mix(
+      in srgb,
+      var(--ui-color-foreground-primary) 5%,
+      transparent
+    );
   }
 }
 
 .indicator {
-  color: var(--editor-focus);
+  color: var(--ui-color-foreground-primary);
 }

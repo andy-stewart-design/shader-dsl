@@ -9,7 +9,7 @@ type Props = { library: ReturnType<typeof useSketchLibrary> };
 export default function SketchLibrary({ library }: Props) {
   if (library.listError) {
     return (
-      <p className={s.warning} role="alert">
+      <p className={s.warning} data-mode="alert" role="alert">
         Could not read library: {library.listError}
       </p>
     );

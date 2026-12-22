@@ -27,10 +27,6 @@
   color: inherit;
   font: inherit;
 
-  /*&:hover:not(:disabled) {
-    background: var(--color-surface-background-tertiary);
-  }*/
-
   &:focus-visible {
     position: relative;
     z-index: 1;
@@ -52,7 +48,7 @@
   min-width: max(8rem, var(--anchor-width));
   padding: 0.25rem;
   border: 1px solid var(--ui-color-border);
-  border-radius: var(--editor-control-radius);
+  border-radius: var(--repl-control-radius);
   background: var(--ui-color-background);
   box-shadow: 0 0.5rem 1.5rem #0008;
   color: var(--ui-color-foreground-primary);
@@ -64,11 +60,7 @@
   align-items: center;
   min-height: 2rem;
   padding: 0.25rem 0.5rem;
-  border-radius: var(--editor-control-radius);
+  border-radius: var(--repl-control-radius);
   cursor: pointer;
   outline: none;
-
-  /*&[data-highlighted] {
-    background: var(--editor-control-hover);
-  }*/
 }

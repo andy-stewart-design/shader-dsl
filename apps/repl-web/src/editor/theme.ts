@@ -2,13 +2,12 @@ import { HighlightStyle } from "@codemirror/language";
 import { EditorView } from "@codemirror/view";
 import { tags } from "@lezer/highlight";
 
-// Keep design values in CSS so ancestor overrides update existing editors.
+// Defaults are scoped in theme.css; selection overrides can also inherit.
 export const editorTheme = EditorView.theme(
   {
     "&": {
       height: "100%",
       minHeight: "0",
-      // colorScheme: "light dark",
       backgroundColor: "var(--editor-background)",
       color: "var(--editor-foreground)",
       fontSize: "var(--editor-font-size)",
@@ -32,17 +31,20 @@ export const editorTheme = EditorView.theme(
       borderLeftColor: "var(--editor-cursor)",
     },
     ".cm-selectionBackground": {
-      backgroundColor: "var(--editor-selection-background-inactive)",
+      backgroundColor:
+        "var(--editor-selection-background-inactive, var(--editor-selection-default-background))",
     },
     "&.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground":
       {
-        backgroundColor: "var(--editor-selection-background)",
+        backgroundColor:
+          "var(--editor-selection-background, var(--editor-selection-default-background))",
       },
     "&.cm-focused .cm-selectionBackground, .cm-content ::selection": {
-      backgroundColor: "var(--editor-selection-background)",
+      backgroundColor:
+        "var(--editor-selection-background, var(--editor-selection-default-background))",
     },
     ".cm-content::selection, .cm-content ::selection": {
-      color: "var(--editor-selection-foreground)",
+      color: "var(--editor-selection-foreground, var(--editor-foreground))",
     },
     ".cm-gutters": {
       backgroundColor: "var(--editor-gutter-background)",

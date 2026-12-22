@@ -1,63 +1,12 @@
 @import "design-ui/main.css";
 
-:where(body) {
-  overflow: hidden;
-}
-
-/* Core Design Tokens */
 :root {
-  --color-syntax-orange: light-dark(#f05050, #ffd5c4);
-  --color-syntax-green: light-dark(#448c27, #82d2ce);
-  --color-syntax-teal: light-dark(#0083b2, #82d2ce);
-  --color-syntax-blue: light-dark(#325cc0, #7db5ff);
-  --color-syntax-purple: light-dark(#ad64be, #cc99ff);
-
-  background-color: var(--ui-color-background);
-  color: var(--ui-color-foreground-primary);
-}
-
-/* Editor Design Tokens */
-:root {
-  --editor-background: transparent;
-  --editor-foreground: var(--ui-color-foreground-primary);
-  --editor-font-family:
+  --repl-control-radius: 0.125rem;
+  --repl-font-monospace:
     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
     monospace;
-  --editor-font-size: 14px;
-  --editor-line-height: 1.6;
-  --editor-padding: 8px;
-  --editor-focus: var(--color-surface-foreground-primary);
-  --editor-focus-outline: none;
-  --editor-cursor: var(--ui-color-foreground-primary);
-  --editor-border: var(--ui-color-border-subtle);
-  --editor-selection-background: light-dark(#bfceff, #002a3b);
-  --editor-selection-background-inactive: light-dark(#bfceff, #002a3b);
-  --editor-selection-foreground: var(--editor-foreground);
-  --editor-gutter-background: var(--editor-background);
-  --editor-gutter-foreground: var(--ui-color-foreground-quaternary);
-  --editor-gutter-border: none;
-  --editor-gutter-active-line-background: var(--editor-active-line);
-  --editor-active-line: rgb(255 255 255 / 0.03);
-  --editor-bracket-match: #87c38a26;
-  --editor-search-match: #f5ffa826;
-  --editor-search-match-selected: #f5ffa852;
-  --editor-search-border: #f5ffa8;
-  --editor-selection-match: #87c38a26;
-  --editor-panel-background: light-dark(#f7f7f7, #161719);
-  --editor-control-background: light-dark(#ffffff, #161719);
-  --editor-control-border: light-dark(#858585, var(--editor-border));
-  --editor-control-hover: #85befd26;
-  --editor-control-radius: 0.125rem;
-  --editor-keyword: var(--ui-color-foreground-tertiary);
-  --editor-property: var(--ui-color-foreground-primary);
-  --editor-function: var(--color-syntax-blue);
-  --editor-type: var(--color-syntax-teal);
-  --editor-string: var(--color-syntax-orange);
-  --editor-literal: var(--color-syntax-green);
-  --editor-escape: #f5ffa8;
-  --editor-operator: var(--color-syntax-purple);
-  --editor-punctuation: var(--ui-color-foreground-tertiary);
-  --editor-comment: var(--ui-color-foreground-quaternary);
-  --editor-meta: #b9b6fc;
-  --editor-invalid: var(--ui-color-foreground-tertiary);
+}
+
+:where(body) {
+  overflow: hidden;
 }

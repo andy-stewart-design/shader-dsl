@@ -17,7 +17,7 @@
   inline-size: 3rem;
   padding: 0.25rem 0.375rem;
   border: 1px solid var(--ui-color-border);
-  border-radius: var(--editor-control-radius);
+  border-radius: var(--repl-control-radius);
   background: color-mix(
     in srgb,
     var(--ui-color-foreground-primary) 3%,

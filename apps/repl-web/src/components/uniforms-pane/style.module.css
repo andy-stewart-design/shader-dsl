@@ -5,8 +5,7 @@
   min-height: 0;
   overflow: auto;
   padding: 1.25rem;
-  background: var(--editor-background);
-  color: var(--editor-foreground);
+  color: var(--ui-color-foreground-primary);
 }
 
 .actions {
@@ -27,14 +26,14 @@
   place-items: center;
   min-height: 12rem;
   padding: 2rem;
-  border: 1px dashed var(--editor-border);
-  color: var(--editor-foreground);
+  border: 1px dashed var(--ui-color-border-subtle);
+  color: var(--ui-color-foreground-primary);
   text-align: center;
 }
 
 .emptyHint {
   max-width: 42rem;
-  color: var(--editor-comment);
+  color: var(--ui-color-foreground-secondary);
   font-size: 0.75rem;
 }
 
