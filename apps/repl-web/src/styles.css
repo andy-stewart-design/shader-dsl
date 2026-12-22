@@ -6,11 +6,11 @@
 
 /* Core Design Tokens */
 :root {
-  --color-syntax-orange: light-dark(#fe640b, #ffd5c4);
-  --color-syntax-green: light-dark(#40a02b, #baefb0);
-  --color-syntax-teal: light-dark(#179299, #a2f0e0);
-  --color-syntax-blue: light-dark(#04a5e5, #9fd9ff);
-  --color-syntax-purple: light-dark(#7287fd, #c3b9ff);
+  --color-syntax-orange: light-dark(#f05050, #ffd5c4);
+  --color-syntax-green: light-dark(#448c27, #82d2ce);
+  --color-syntax-teal: light-dark(#0083b2, #82d2ce);
+  --color-syntax-blue: light-dark(#325cc0, #7db5ff);
+  --color-syntax-purple: light-dark(#ad64be, #cc99ff);
 
   background-color: var(--ui-color-background);
   color: var(--ui-color-foreground-primary);
@@ -30,16 +30,9 @@
   --editor-focus-outline: none;
   --editor-cursor: var(--ui-color-foreground-primary);
   --editor-border: var(--ui-color-border-subtle);
-  --editor-selection: color-mix(
-    in srgb,
-    var(--ui-color-foreground-accent) 60%,
-    transparent
-  );
-  --editor-selection-inactive: color-mix(
-    in srgb,
-    var(--ui-color-foreground-accent) 20%,
-    transparent
-  );
+  --editor-selection-background: light-dark(#bfceff, #002a3b);
+  --editor-selection-background-inactive: light-dark(#bfceff, #002a3b);
+  --editor-selection-foreground: var(--editor-foreground);
   --editor-gutter-background: var(--editor-background);
   --editor-gutter-foreground: var(--ui-color-foreground-quaternary);
   --editor-gutter-border: none;

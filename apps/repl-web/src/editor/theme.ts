@@ -32,14 +32,17 @@ export const editorTheme = EditorView.theme(
       borderLeftColor: "var(--editor-cursor)",
     },
     ".cm-selectionBackground": {
-      backgroundColor: "var(--editor-selection-inactive)",
+      backgroundColor: "var(--editor-selection-background-inactive)",
     },
     "&.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground":
       {
-        backgroundColor: "var(--editor-selection)",
+        backgroundColor: "var(--editor-selection-background)",
       },
     "&.cm-focused .cm-selectionBackground, .cm-content ::selection": {
-      backgroundColor: "var(--editor-selection)",
+      backgroundColor: "var(--editor-selection-background)",
+    },
+    ".cm-content::selection, .cm-content ::selection": {
+      color: "var(--editor-selection-foreground)",
     },
     ".cm-gutters": {
       backgroundColor: "var(--editor-gutter-background)",
