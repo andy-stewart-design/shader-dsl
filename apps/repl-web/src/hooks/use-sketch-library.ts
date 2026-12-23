@@ -39,7 +39,10 @@ function message(reason: unknown): string {
   return reason instanceof Error ? reason.message : "Library storage failed.";
 }
 
-export function useSketchLibrary(onSwitch: () => void) {
+export function useSketchLibrary(
+  onSwitch: () => void,
+  captureThumbnail: (revision: number) => Promise<Blob | undefined>,
+) {
   const [baseline, setBaseline] = useState(capture);
   const [dialog, setDialog] = useState<Dialog>({ view: null });
   const [active, setActive] = useState<ActiveSketch | null>(null);
@@ -118,9 +121,10 @@ export function useSketchLibrary(onSwitch: () => void) {
       const revision = getDraftState().revision;
       try {
         const snapshot = { name, ...content };
+        const thumbnail = await captureThumbnail(revision);
         const saved = id
-          ? await sketchStorage.update(id, snapshot)
-          : await sketchStorage.create(snapshot);
+          ? await sketchStorage.update(id, snapshot, thumbnail)
+          : await sketchStorage.create(snapshot, thumbnail);
         if (!saved) throw new Error("The saved sketch no longer exists.");
         setActive({ id: saved.id, name: saved.name });
         setBaseline(content);
@@ -149,6 +153,7 @@ export function useSketchLibrary(onSwitch: () => void) {
   function close() {
     if (busy.current) return;
     listVersion.current++;
+    setRecords(null);
     setDialog({ view: null });
     setActionError(null);
   }

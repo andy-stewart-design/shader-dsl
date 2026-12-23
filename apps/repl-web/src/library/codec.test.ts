@@ -13,11 +13,13 @@ const snapshot: SketchSnapshot = {
 };
 
 test("v1 round trips raw ordered inputs without local metadata", () => {
-  const text = encodeSketch({
+  const record = {
     ...snapshot,
     id: "local-id",
     savedAt: 123,
-  } as SketchSnapshot);
+    thumbnail: new Blob(["preview"], { type: "image/png" }),
+  };
+  const text = encodeSketch(record);
   assert.deepEqual(decodeSketch(text), snapshot);
   assert.deepEqual(Object.keys(JSON.parse(text)), [
     "format",

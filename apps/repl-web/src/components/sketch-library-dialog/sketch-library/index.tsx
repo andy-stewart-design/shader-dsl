@@ -1,3 +1,4 @@
+import { useCallback } from "react";
 import IconEdit from "#/components/core/icons/edit";
 import IconExport from "#/components/core/icons/export";
 import IconTrash from "#/components/core/icons/trash";
@@ -5,6 +6,24 @@ import type { useSketchLibrary } from "#/hooks/use-sketch-library.ts";
 import s from "./style.module.css";
 
 type Props = { library: ReturnType<typeof useSketchLibrary> };
+
+function Thumbnail({ blob }: { blob: Blob | undefined }) {
+  const attach = useCallback(
+    (image: HTMLImageElement | null) => {
+      if (!image || !blob) return;
+      const url = URL.createObjectURL(blob);
+      image.src = url;
+      return () => URL.revokeObjectURL(url);
+    },
+    [blob],
+  );
+
+  return blob ? (
+    <img className={s.thumbnail} ref={attach} alt="" />
+  ) : (
+    <span className={s.thumbnail} aria-hidden="true" />
+  );
+}
 
 export default function SketchLibrary({ library }: Props) {
   if (library.listError) {
@@ -33,19 +52,22 @@ export default function SketchLibrary({ library }: Props) {
               disabled={library.saving}
               onClick={() => library.open(record.id)}
             >
-              {record.name}
-              {date && (
-                <time
-                  className={s.timestamp}
-                  dateTime={date.toISOString()}
-                  title={date.toLocaleString()}
-                >
-                  {date.toLocaleString(undefined, {
-                    dateStyle: "short",
-                    timeStyle: "short",
-                  })}
-                </time>
-              )}
+              <Thumbnail blob={record.thumbnail} />
+              <span>
+                {record.name}
+                {date && (
+                  <time
+                    className={s.timestamp}
+                    dateTime={date.toISOString()}
+                    title={date.toLocaleString()}
+                  >
+                    {date.toLocaleString(undefined, {
+                      dateStyle: "short",
+                      timeStyle: "short",
+                    })}
+                  </time>
+                )}
+              </span>
             </button>
             <div className={s.actions}>
               <button

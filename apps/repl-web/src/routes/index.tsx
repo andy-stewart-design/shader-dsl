@@ -8,6 +8,7 @@ import GuardDialog from "#/components/guard-dialog";
 import Preview from "#/components/preview-pane";
 import SaveDialog from "#/components/name-dialog";
 import { getDraftState } from "#/stores/draft";
+import { captureThumbnail } from "#/library/capture-thumbnail";
 import { useSketchLibrary } from "#/hooks/use-sketch-library";
 import { useAgentIntegration } from "#/hooks/use-agent-integration";
 import { useShdrCompilation } from "#/hooks/use-shdr-compilation";
@@ -36,10 +37,14 @@ function Home() {
 
   useAgentIntegration({ applyController, capturePortRef });
   const [switchRevision, setSwitchRevision] = useState<number | null>(null);
-  const library = useSketchLibrary(() => {
-    setSwitchRevision(getDraftState().revision);
-    applySketchSwitch();
-  });
+  const library = useSketchLibrary(
+    () => {
+      setSwitchRevision(getDraftState().revision);
+      applySketchSwitch();
+    },
+    (revision) =>
+      captureThumbnail(revision, applyController, capturePortRef.current),
+  );
   const previewStatus = switchPreviewStatus(switchRevision, applyState);
 
   return (

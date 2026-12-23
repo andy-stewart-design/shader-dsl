@@ -3,6 +3,7 @@ import { validateSnapshot, type SketchSnapshot } from "./codec.ts";
 export interface SketchRecord extends SketchSnapshot {
   id: string;
   savedAt?: number;
+  thumbnail?: Blob;
 }
 
 const DB_NAME = "shdr-sketch-library";
@@ -80,9 +81,10 @@ export const sketchStorage = {
       request.onsuccess = () => set(request.result);
     });
   },
-  create(snapshot: SketchSnapshot): Promise<SketchRecord> {
+  create(snapshot: SketchSnapshot, thumbnail?: Blob): Promise<SketchRecord> {
     const record: SketchRecord = {
       ...validateSnapshot(snapshot),
+      ...(thumbnail && { thumbnail }),
       id: crypto.randomUUID(),
       savedAt: Date.now(),
     };
@@ -94,9 +96,11 @@ export const sketchStorage = {
   update(
     id: string,
     snapshot: SketchSnapshot,
+    thumbnail?: Blob,
   ): Promise<SketchRecord | undefined> {
     const record: SketchRecord = {
       ...validateSnapshot(snapshot),
+      ...(thumbnail && { thumbnail }),
       id,
       savedAt: Date.now(),
     };
